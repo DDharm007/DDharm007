@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140" viewBox="0 0 1200 140" fill="none" role="img" aria-label="Thanks for visiting">
+  <defs>
+    <linearGradient id="wave" x1="0" y1="0" x2="1200" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6D28D9" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#A855F7" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#D946EF" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="wave2" x1="0" y1="0" x2="1200" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A855F7" stop-opacity="0.40"/>
+      <stop offset="1" stop-color="#E879F9" stop-opacity="0.40"/>
+    </linearGradient>
+    <radialGradient id="fglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#C084FC" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#C084FC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="140" fill="#0B0614"/>
+  <ellipse cx="600" cy="52" rx="420" ry="70" fill="url(#fglow)"/>
+
+  <text x="600" y="46" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="25" font-weight="700" fill="#F3E8FF" letter-spacing="1">Thanks for scrolling &#10024;</text>
+  <text x="600" y="72" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="600" fill="#C4B5FD" letter-spacing="3">LET'S BUILD SOMETHING GREAT</text>
+
+  <path d="M0 108 C 200 142, 400 92, 600 108 C 800 124, 1000 84, 1200 104 L1200 140 L0 140 Z" fill="url(#wave2)"/>
+  <path d="M0 126 C 220 150, 420 104, 620 118 C 820 132, 1000 96, 1200 112 L1200 140 L0 140 Z" fill="url(#wave)"/>
+</svg>

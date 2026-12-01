@@ -75,8 +75,6 @@
 
 <img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv" height="45" alt="AI and Data">
 
-**Vector Search**
-<sub>+ Qdrant</sub>
 
 </div>
 

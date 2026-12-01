@@ -145,13 +145,11 @@
 ## 📊 GitHub Stats
 
 <p>
-  <img src="https://github-readme-stats.vercel.app/api?username=DDharm007&show_icons=true&include_all_commits=true&count_private=true&bg_color=0d1117&title_color=A855F7&icon_color=C084FC&text_color=E9D5FF&ring_color=A855F7&line_color=C084FC&rank_icon=github" height="175" alt="GitHub stats — contributions, repos and activity"/>
   <img src="https://streak-stats.demolab.com?user=DDharm007&hide_border=true&background=0D1117&ring=A855F7&fire=C084FC&currStreakLabel=A855F7&currStreakNum=E9D5FF&sideNums=E9D5FF&sideLabels=9CA3AF&dates=9CA3AF&disable_animations=true" height="175" alt="Contribution streak — total contributions, current streak and longest streak"/>
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=DDharm007&bg_color=0d1117&border_color=A855F7&title_color=C084FC&text_color=E9D5FF" height="175" alt="Profile summary"/>
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=DDharm007&bg_color=0d1117&border_color=A855F7&title_color=C084FC&text_color=E9D5FF" height="175" alt="Profile summary with contribution graph"/>
 </p>
 
 <p>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=DDharm007&layout=compact&bg_color=0d1117&title_color=A855F7&text_color=E9D5FF&border_color=A855F7" height="175" alt="Top languages by repository"/>
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=DDharm007&bg_color=0d1117&border_color=A855F7&title_color=C084FC&text_color=E9D5FF" height="175" alt="Repos per language"/>
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/most-commit-language?username=DDharm007&bg_color=0d1117&border_color=A855F7&title_color=C084FC&text_color=E9D5FF" height="175" alt="Most used language"/>
 </p>
@@ -163,10 +161,6 @@
 <img src="https://img.shields.io/badge/GitHub%20Pro-7C3AED?style=for-the-badge&logo=github&logoColor=white&labelColor=0d1117" alt="GitHub Pro"/>
 
 ### 🏆 Achievements
-
-<p>
-  <img src="https://github-profile-trophy.vercel.app/?username=DDharm007&theme=radical&no-frame=true&no-bg=true&column=7&margin-w=4" alt="GitHub trophies"/>
-</p>
 
 <p>
   <a href="https://github.com/DDharm007?achievement=pair-extraordinaire&tab=achievements"><img src="https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/pair-extraordinaire-default.png" width="100" alt="Pair Extraordinaire"></a>&nbsp;&nbsp;
@@ -188,8 +182,8 @@
 <img src="https://img.shields.io/badge/GitHub%20Pro-A855F7?style=for-the-badge&logo=github&logoColor=white&labelColor=0d1117" alt="GitHub Pro"/>
 <img src="https://img.shields.io/github/stars/DDharm007?affiliations=OWNER&style=for-the-badge&label=STARS&labelColor=0d1117&color=C084FC" alt="Stars"/>
 <img src="https://img.shields.io/github/followers/DDharm007?style=for-the-badge&label=FOLLOWERS&labelColor=0d1117&color=C084FC" alt="Followers"/>
-<img src="https://komarev.com/ghpvc/?username=DDharm007&label=PROFILE+VIEWS&color=A855F7&style=for-the-badge" alt="Profile views"/>
-<img src="https://img.shields.io/badge/Locations-Vadodara%2C%20India-7C3AED?style=for-the-badge&logo=googlemaps&logoColor=white&labelColor=0d1117" alt="Location"/>
+<img src="https://img.shields.io/badge/Member%20Since-July%202024-7C3AED?style=for-the-badge&logo=github&logoColor=white&labelColor=0d1117" alt="Member since July 2024"/>
+<img src="https://img.shields.io/badge/Locations-Vadodara%2C%20India-E879F9?style=for-the-badge&logo=googlemaps&logoColor=white&labelColor=0d1117" alt="Location"/>
 
 Repos: **[github.com/DDharm007](https://github.com/DDharm007?tab=repositories)**
 

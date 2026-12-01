@@ -1,16 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="26" viewBox="0 0 900 26" fill="none" role="img" aria-label="divider">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="24" viewBox="0 0 900 24" fill="none" role="img" aria-label="divider">
   <defs>
     <linearGradient id="dl" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#A855F7" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#C084FC" stop-opacity="0.95"/>
-      <stop offset="1" stop-color="#E879F9" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#A855F7" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#A855F7" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="dglow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#C084FC" stop-opacity="0.9"/>
-      <stop offset="1" stop-color="#C084FC" stop-opacity="0"/>
-    </radialGradient>
   </defs>
-  <rect x="60" y="12" width="780" height="2" rx="1" fill="url(#dl)"/>
-  <circle cx="450" cy="13" r="16" fill="url(#dglow)"/>
-  <path d="M450 6 L457 13 L450 20 L443 13 Z" fill="#E9D5FF"/>
+  <rect x="120" y="11.5" width="660" height="1" fill="url(#dl)"/>
+  <path d="M450 6 L456 12 L450 18 L444 12 Z" fill="#A855F7"/>
 </svg>

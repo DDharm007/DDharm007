@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" fill="none" role="img" aria-label="Journey timeline: 2021 first code, 2023 diploma, 2024 foundations, 2025 Craftora, 2026 shipping">
+  <defs>
+    <linearGradient id="tl_line" x1="90" y1="0" x2="1110" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="0.5" stop-color="#A855F7"/>
+      <stop offset="1" stop-color="#D946EF"/>
+    </linearGradient>
+    <linearGradient id="tl_edge" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A855F7" stop-opacity="0"/>
+      <stop offset="0.12" stop-color="#A855F7" stop-opacity="0.85"/>
+      <stop offset="0.88" stop-color="#D946EF" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#D946EF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tl_clip"><rect width="1200" height="250" rx="14"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#tl_clip)">
+    <rect width="1200" height="250" fill="#0D1117"/>
+    <rect width="1200" height="250" fill="url(#tl_edge)" opacity="0.06"/>
+
+    <!-- track -->
+    <rect x="90" y="124" width="1020" height="2" fill="#A855F7" fill-opacity="0.30"/>
+    <rect x="90" y="124" width="1020" height="2" fill="url(#tl_line)"/>
+
+    <!-- 2021 -->
+    <g>
+      <text x="140" y="74" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#E9D5FF">2021</text>
+      <text x="140" y="96" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#C084FC">First Code</text>
+      <circle cx="140" cy="125" r="9" fill="#A855F7"/>
+      <circle cx="140" cy="125" r="3.5" fill="#0D1117"/>
+      <circle cx="140" cy="125" r="9" fill="none" stroke="#A855F7" stroke-width="1.5" opacity="0">
+        <animate attributeName="r" values="9;24" dur="4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;0" dur="4s" repeatCount="indefinite"/>
+      </circle>
+      <text x="140" y="164" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#9F8FC4">8th grade · lockdown</text>
+      <text x="140" y="184" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#9F8FC4">first HTML lines</text>
+    </g>
+
+    <!-- 2023 -->
+    <g>
+      <text x="375" y="74" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#E9D5FF">2023</text>
+      <text x="375" y="96" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#C084FC">The Choice</text>
+      <circle cx="375" cy="125" r="9" fill="#A855F7"/>
+      <circle cx="375" cy="125" r="3.5" fill="#0D1117"/>
+      <circle cx="375" cy="125" r="9" fill="none" stroke="#A855F7" stroke-width="1.5" opacity="0">
+        <animate attributeName="r" values="9;24" dur="4s" begin="0.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;0" dur="4s" begin="0.8s" repeatCount="indefinite"/>
+      </circle>
+      <text x="375" y="164" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#9F8FC4">10th grade · father's advice</text>
+      <text x="375" y="184" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#9F8FC4">Diploma in Computer Engg.</text>
+    </g>
+
+    <!-- 2024 -->
+    <g>
+      <text x="610" y="74" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#E9D5FF">2024</text>
+      <text x="610" y="96" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#C084FC">Foundations</text>
+      <circle cx="610" cy="125" r="9" fill="#A855F7"/>
+      <circle cx="610" cy="125" r="3.5" fill="#0D1117"/>
+      <circle cx="610" cy="125" r="9" fill="none" stroke="#A855F7" stroke-width="1.5" opacity="0">
+        <animate attributeName="r" values="9;24" dur="4s" begin="1.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;0" dur="4s" begin="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="610" y="164" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#9F8FC4">Python · frameworks · DBs</text>
+      <text x="610" y="184" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#9F8FC4">first repos shipped</text>
+    </g>
+
+    <!-- 2025 -->
+    <g>
+      <text x="845" y="74" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#E9D5FF">2025</text>
+      <text x="845" y="96" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#C084FC">Craftorā</text>
+      <circle cx="845" cy="125" r="9" fill="#A855F7"/>
+      <circle cx="845" cy="125" r="3.5" fill="#0D1117"/>
+      <circle cx="845" cy="125" r="9" fill="none" stroke="#A855F7" stroke-width="1.5" opacity="0">
+        <animate attributeName="r" values="9;24" dur="4s" begin="2.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;0" dur="4s" begin="2.4s" repeatCount="indefinite"/>
+      </circle>
+      <text x="845" y="164" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#9F8FC4">Parul University</text>
+      <text x="845" y="184" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#9F8FC4">Yug &amp; Om · Studioo</text>
+    </g>
+
+    <!-- 2026 -->
+    <g>
+      <text x="1080" y="74" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#E9D5FF">2026</text>
+      <text x="1080" y="96" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#C084FC">Shipping</text>
+      <circle cx="1080" cy="125" r="9" fill="#A855F7"/>
+      <circle cx="1080" cy="125" r="3.5" fill="#0D1117"/>
+      <circle cx="1080" cy="125" r="9" fill="none" stroke="#A855F7" stroke-width="1.5" opacity="0">
+        <animate attributeName="r" values="9;24" dur="4s" begin="3.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.55;0" dur="4s" begin="3.2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="1080" y="164" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#9F8FC4">AI agents · RAG</text>
+      <text x="1080" y="184" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" fill="#9F8FC4">security platforms</text>
+    </g>
+
+    <rect x="0.5" y="0.5" width="1199" height="249" rx="14" stroke="#30363D"/>
+  </g>
+</svg>

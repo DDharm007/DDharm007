@@ -1,18 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none" role="img" aria-label="Dharm Patel — Full-Stack Developer">
   <defs>
     <linearGradient id="topbar" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#7C3AED"/>
-      <stop offset="0.5" stop-color="#A855F7"/>
-      <stop offset="1" stop-color="#D946EF"/>
+      <stop offset="0" stop-color="#7C3AED">
+        <animate attributeName="stop-color" values="#7C3AED;#A855F7;#7C3AED" dur="12s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="0.5" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#D946EF;#A855F7" dur="12s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="1" stop-color="#D946EF">
+        <animate attributeName="stop-color" values="#D946EF;#7C3AED;#D946EF" dur="12s" repeatCount="indefinite"/>
+      </stop>
     </linearGradient>
     <linearGradient id="title" x1="250" y1="0" x2="950" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#C084FC"/>
-      <stop offset="0.55" stop-color="#A855F7"/>
-      <stop offset="1" stop-color="#9333EA"/>
+      <stop offset="0" stop-color="#C084FC">
+        <animate attributeName="stop-color" values="#C084FC;#E879F9;#C084FC" dur="9s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="0.55" stop-color="#A855F7">
+        <animate attributeName="stop-color" values="#A855F7;#8B5CF6;#A855F7" dur="9s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="1" stop-color="#9333EA">
+        <animate attributeName="stop-color" values="#9333EA;#A855F7;#9333EA" dur="9s" repeatCount="indefinite"/>
+      </stop>
     </linearGradient>
     <linearGradient id="underline" x1="480" y1="0" x2="720" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#7C3AED"/>
       <stop offset="1" stop-color="#A855F7"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9D5FF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E9D5FF" stop-opacity="0.055"/>
+      <stop offset="1" stop-color="#E9D5FF" stop-opacity="0"/>
     </linearGradient>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
       <path d="M48 0H0V48" fill="none" stroke="#A855F7" stroke-opacity="0.07" stroke-width="1"/>
@@ -24,11 +41,19 @@
   <rect width="1200" height="320" fill="url(#grid)"/>
   <rect width="1200" height="4" fill="url(#topbar)"/>
 
+  <!-- slow flat sheen sweep -->
+  <rect x="-320" y="0" width="320" height="320" fill="url(#sheen)">
+    <animate attributeName="x" values="-320;1200" dur="14s" repeatCount="indefinite"/>
+  </rect>
+
   <!-- name -->
   <text x="600" y="140" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="8" fill="url(#title)">DHARM PATEL</text>
 
-  <!-- short rule -->
-  <rect x="500" y="162" width="200" height="2" fill="url(#underline)"/>
+  <!-- short rule with a gentle breathe -->
+  <rect x="500" y="162" width="200" height="2" fill="url(#underline)">
+    <animate attributeName="width" values="150;200;150" dur="6s" repeatCount="indefinite"/>
+    <animate attributeName="x" values="525;500;525" dur="6s" repeatCount="indefinite"/>
+  </rect>
 
   <!-- role + tagline -->
   <text x="600" y="204" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="500" fill="#E9D5FF">Full-Stack Developer · Founder @ Craftorā</text>

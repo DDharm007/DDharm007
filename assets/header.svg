@@ -1,79 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none" role="img" aria-label="Dharm Patel — Full-Stack Developer">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" fill="none" role="img" aria-label="Dharm Patel — terminal">
   <defs>
-    <linearGradient id="topbar" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#7C3AED">
-        <animate attributeName="stop-color" values="#7C3AED;#A855F7;#7C3AED" dur="12s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="0.5" stop-color="#A855F7">
-        <animate attributeName="stop-color" values="#A855F7;#D946EF;#A855F7" dur="12s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="1" stop-color="#D946EF">
-        <animate attributeName="stop-color" values="#D946EF;#7C3AED;#D946EF" dur="12s" repeatCount="indefinite"/>
-      </stop>
-    </linearGradient>
-    <linearGradient id="title" x1="250" y1="0" x2="950" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#C084FC">
-        <animate attributeName="stop-color" values="#C084FC;#E879F9;#C084FC" dur="9s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="0.55" stop-color="#A855F7">
-        <animate attributeName="stop-color" values="#A855F7;#8B5CF6;#A855F7" dur="9s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="1" stop-color="#9333EA">
-        <animate attributeName="stop-color" values="#9333EA;#A855F7;#9333EA" dur="9s" repeatCount="indefinite"/>
-      </stop>
-    </linearGradient>
-    <linearGradient id="underline" x1="480" y1="0" x2="720" y2="0" gradientUnits="userSpaceOnUse">
+    <linearGradient id="accent" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#7C3AED"/>
-      <stop offset="1" stop-color="#A855F7"/>
+      <stop offset="0.5" stop-color="#A855F7"/>
+      <stop offset="1" stop-color="#D946EF"/>
     </linearGradient>
-    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#E9D5FF" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#E9D5FF" stop-opacity="0.055"/>
-      <stop offset="1" stop-color="#E9D5FF" stop-opacity="0"/>
-    </linearGradient>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M48 0H0V48" fill="none" stroke="#A855F7" stroke-opacity="0.07" stroke-width="1"/>
-    </pattern>
+    <clipPath id="win"><rect width="1200" height="320" rx="12"/></clipPath>
+    <clipPath id="bar"><rect width="1200" height="36" rx="12"/></clipPath>
   </defs>
 
-  <!-- flat background -->
-  <rect width="1200" height="320" fill="#0D1117"/>
-  <rect width="1200" height="320" fill="url(#grid)"/>
-  <rect width="1200" height="4" fill="url(#topbar)"/>
+  <!-- terminal window -->
+  <g clip-path="url(#win)">
+    <rect width="1200" height="320" fill="#0A0A0A"/>
 
-  <!-- slow flat sheen sweep -->
-  <rect x="-320" y="0" width="320" height="320" fill="url(#sheen)">
-    <animate attributeName="x" values="-320;1200" dur="14s" repeatCount="indefinite"/>
-  </rect>
+    <!-- title bar -->
+    <g clip-path="url(#bar)">
+      <rect width="1200" height="36" fill="#141414"/>
+    </g>
+    <rect x="0" y="35.5" width="1200" height="1" fill="#262626"/>
 
-  <!-- name -->
-  <text x="600" y="140" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="8" fill="url(#title)">DHARM PATEL</text>
+    <!-- window dots -->
+    <circle cx="24" cy="18" r="5.5" fill="#E06C75"/>
+    <circle cx="43" cy="18" r="5.5" fill="#E5C07B"/>
+    <circle cx="62" cy="18" r="5.5" fill="#98C379"/>
 
-  <!-- short rule with a gentle breathe -->
-  <rect x="500" y="162" width="200" height="2" fill="url(#underline)">
-    <animate attributeName="width" values="150;200;150" dur="6s" repeatCount="indefinite"/>
-    <animate attributeName="x" values="525;500;525" dur="6s" repeatCount="indefinite"/>
-  </rect>
+    <text font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" x="600" y="23" text-anchor="middle" font-size="13" fill="#6B7280" letter-spacing="0.5">dharm — ~/profile</text>
 
-  <!-- role + tagline -->
-  <text x="600" y="204" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="21" font-weight="500" fill="#E9D5FF">Full-Stack Developer · Founder @ Craftorā</text>
-  <text x="600" y="232" text-anchor="middle" font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#9F8FC4">Building AI agents, RAG pipelines, automation &amp; web products — interface through deploy</text>
+    <!-- body -->
+    <text font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" x="36" y="82" font-size="15"><tspan fill="#A855F7" font-weight="700">$</tspan><tspan fill="#E6E6E6"> whoami</tspan></text>
 
-  <!-- flat tag chips -->
-  <g font-family="'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="500" fill="#C4B5FD">
-    <rect x="272" y="258" width="118" height="30" rx="15" fill="#A855F7" fill-opacity="0.10" stroke="#A855F7" stroke-opacity="0.35"/>
-    <text x="331" y="278" text-anchor="middle">AI Agents</text>
+    <text font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" x="36" y="108" font-size="15"><tspan fill="#C084FC" font-weight="700">dharm patel</tspan><tspan fill="#8A8A8A">  ·  full-stack developer  ·  founder @ craftorā</tspan></text>
 
-    <rect x="402" y="258" width="132" height="30" rx="15" fill="#A855F7" fill-opacity="0.10" stroke="#A855F7" stroke-opacity="0.35"/>
-    <text x="468" y="278" text-anchor="middle">RAG Pipelines</text>
+    <text font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" x="36" y="148" font-size="15"><tspan fill="#A855F7" font-weight="700">$</tspan><tspan fill="#E6E6E6"> cat about.md</tspan></text>
 
-    <rect x="546" y="258" width="112" height="30" rx="15" fill="#A855F7" fill-opacity="0.10" stroke="#A855F7" stroke-opacity="0.35"/>
-    <text x="602" y="278" text-anchor="middle">Automation</text>
+    <text font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" x="36" y="174" font-size="15" fill="#A3A3A3">building ai agents, rag pipelines, automation &amp; web products</text>
+    <text font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" x="36" y="198" font-size="15" fill="#6B7280"># interface through deploy</text>
 
-    <rect x="670" y="258" width="142" height="30" rx="15" fill="#A855F7" fill-opacity="0.10" stroke="#A855F7" stroke-opacity="0.35"/>
-    <text x="741" y="278" text-anchor="middle">Cyber Security</text>
+    <text font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" x="36" y="234" font-size="15" fill="#A855F7"><tspan fill="#4C1D95">▸ </tspan>ai-agents<tspan fill="#4C1D95">   ▸ </tspan>rag<tspan fill="#4C1D95">   ▸ </tspan>automation<tspan fill="#4C1D95">   ▸ </tspan>cybersecurity<tspan fill="#4C1D95">   ▸ </tspan>ml</text>
 
-    <rect x="824" y="258" width="140" height="30" rx="15" fill="#A855F7" fill-opacity="0.10" stroke="#A855F7" stroke-opacity="0.35"/>
-    <text x="894" y="278" text-anchor="middle">Machine Learning</text>
+    <text font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" x="36" y="268" font-size="15"><tspan fill="#A855F7" font-weight="700">$</tspan><tspan fill="#E6E6E6"> </tspan></text>
+    <rect x="45" y="256" width="10" height="17" fill="#A855F7">
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.2s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- status bar -->
+    <rect x="0" y="284" width="1200" height="36" fill="#121212"/>
+    <rect x="0" y="283.5" width="1200" height="1" fill="#262626"/>
+    <text font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" x="36" y="307" font-size="13"><tspan fill="#C084FC">~/profile</tspan><tspan fill="#4B5563">   │   </tspan><tspan fill="#8A8A8A">34 repos</tspan><tspan fill="#4B5563">   │   </tspan><tspan fill="#8A8A8A">156 stars</tspan><tspan fill="#4B5563">   │   </tspan><tspan fill="#8A8A8A">8 languages</tspan></text>
+    <text font-family="Consolas, 'DejaVu Sans Mono', 'Liberation Mono', 'Courier New', monospace" x="1164" y="307" text-anchor="end" font-size="13" fill="#4B5563">craftorā</text>
   </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="12" stroke="#262626"/>
+  <rect x="0" y="0" width="1200" height="2" fill="url(#accent)"/>
 </svg>

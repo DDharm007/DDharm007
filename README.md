@@ -57,36 +57,6 @@
 
 <div align="center">
 
-## 🛤️ My Journey
-
-<img src="assets/timeline.svg" alt="Journey timeline" width="100%"/>
-
-| 🟣 2021 | 🟣 2023 | 🟣 2024 | 🟣 2025 | 🟣 2026 |
-| :---: | :---: | :---: | :---: | :---: |
-| **First Code** | **The Choice** | **Foundations** | **Craftorā** | **Shipping** |
-| 8th grade, Corona lockdown — wrote my first HTML | Father's advice: *"if you take Science, you will fail 110%"* → **Diploma in Computer Engineering** | Python fundamentals → frameworks, databases, APIs, auth, cloud · first repos shipped | Parul University — **Yug** & **Om** join · **Studioo** visual full-stack builder · Craftorā Marketplace | AI agents, RAG pipelines, agent governance, security platforms · hackathons · 34 repos |
-
-**Average student (30–42%) → Programmer → Developer → Builder → Founder**
-
-### 👥 The three people behind Craftorā
-
-| **Yug** | **Om** | **Dharm** |
-| :---: | :---: | :---: |
-| 🛠️ **Engineering Partner** | 🎨 **Co-Founder & Brand Director** | 🧠 **Vision & Architecture** |
-| Product architecture, systems, hard technical problems | Brand, marketing, growth, user communication | Vision, product direction, core engineering, tech stack |
-
-> 💬 *"You don't always need to know the entire path. Sometimes you just need to take the next step and be willing to change direction when you learn something new."*
->
-> 💬 *"No one cares what you are until you become something."*
-
-</div>
-
-<div align="center">
-  <img src="assets/divider.svg" width="720" alt=""/>
-</div>
-
-<div align="center">
-
 ## 🧰 Tech Stack
 
 <p align="center"><strong>Languages</strong></p>

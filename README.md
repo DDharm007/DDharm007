@@ -38,19 +38,7 @@
 
 ## 🧰 Tech Stack
 
-<p align="center"><strong>Languages</strong></p>
-<p align="center"><img src="https://skillicons.dev/icons?i=ts,js,py,rust,kotlin" height="45" alt="TypeScript, JavaScript, Python, Rust, Kotlin"></p>
-
-<p align="center"><strong>Frontend &amp; Backend</strong></p>
-<p align="center"><img src="https://skillicons.dev/icons?i=react,nextjs,vite,tailwind,nodejs,express" height="45" alt="React, Next.js, Vite, Tailwind, Node.js, Express"></p>
-
-<p align="center"><strong>Data &amp; Infrastructure</strong></p>
-<p align="center"><img src="https://skillicons.dev/icons?i=postgres,mongodb,redis,docker,aws" height="45" alt="PostgreSQL, MongoDB, Redis, Docker, AWS"></p>
-
-<p align="center"><strong>AI &amp; Machine Learning</strong></p>
-<p align="center"><img src="https://skillicons.dev/icons?i=pytorch,tensorflow,opencv" height="45" alt="PyTorch, TensorFlow, OpenCV"></p>
-
-<p align="center"><sub>HTML · CSS · Jupyter · Qdrant · YARA · PowerShell · Bash · Git</sub></p>
+<img src="assets/pacman.svg" alt="Tech stack as a Pac-Man maze: languages, frontend and API, data and infrastructure, AI and machine learning" width="100%"/>
 
 </div>
 

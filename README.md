@@ -75,36 +75,30 @@ rather than locking users into proprietary designs.
 ### 🔐 Security Platform
 
 | Project | What it does | Stack |
-| :---: | :---: | :---: |
-| 📌 **[Andhak‑EDR](https://github.com/DDharm007/Andhak-EDR)** | Endpoint detection and response — monitoring, threat detection, behavioural analysis | <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=1F1F23" alt="Python"/> <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white&labelColor=1F1F23" alt="Rust"/> |
-| 📌 **[Andhak‑SOC](https://github.com/DDharm007/Andhak-SOC)** | Local-first security operations console for monitoring, threat analysis and incident response | <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=1F1F23" alt="Python"/> <img src="https://img.shields.io/badge/YARA-00ADD8?style=flat-square&logo=yara&logoColor=white&labelColor=1F1F23" alt="YARA"/> |
-| 📌 **[brahm](https://github.com/DDharm007/brahm)** | Reverse-engineering and adversarial honeypot framework — deterministic repo analysis, integrity fingerprinting, no LLM dependency | <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white&labelColor=1F1F23" alt="Rust"/> |
-| **[Sentinel](https://github.com/DDharm007/Sentinel)** | Governance layer for AI agents — signed intent plans, scoped tool permissions, human approval | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=1F1F23" alt="TypeScript"/> |
+| :--- | :--- | :---: |
+| 📌 **[Andhak‑EDR](https://github.com/DDharm007/Andhak-EDR)** | Endpoint detection and response for real-time threat detection | <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=1F1F23" alt="Python"/> |
+| 📌 **[Andhak‑SOC](https://github.com/DDharm007/Andhak-SOC)** | Local-first SOC console with YARA rules for threat analysis | <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=1F1F23" alt="Python"/> |
+| 📌 **[brahm](https://github.com/DDharm007/brahm)** | Adversarial honeypot and reverse-engineering framework, no LLM | <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white&labelColor=1F1F23" alt="Rust"/> |
+| **[Sentinel](https://github.com/DDharm007/Sentinel)** | Governance for AI agents — signed plans, scoped tool permissions | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=1F1F23" alt="TypeScript"/> |
 
 ### 🤖 AI &amp; Agent Systems
 
 | Project | What it does | Stack |
-| :---: | :---: | :---: |
-| **[OpenEngineer](https://github.com/DDharm007/OpenEngineer-Experimental)** | Autonomous software engineer — plans, writes, debugs and tests code with you | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=1F1F23" alt="TypeScript"/> |
-| **[Frame-Ai](https://github.com/DDharm007/Frame-Ai)** | Cinematic agent that plans, thinks and produces visuals with you | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=1F1F23" alt="TypeScript"/> |
-| **[Meridian Bank](https://github.com/DDharm007/Bank-Management-Agentic-System)** | Agentic fraud investigation — graph reasoning, autonomous detection, case reporting | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=1F1F23" alt="TypeScript"/> |
-| **[GoaRAG](https://github.com/DDharm007/GoaRAG-Model-using-GPT-OSS-120b)** | Voice-enabled RAG service — React, Node.js, Nemotron Ultra, ElevenLabs STT, Qdrant | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=1F1F23" alt="TypeScript"/> |
-| 📌 **[Mars&nbsp;Vision](https://github.com/DDharm007/mars-terrain-ai)** | Planetary terrain intelligence — geological features and anomaly detection on Mars imagery | <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white&labelColor=1F1F23" alt="Jupyter"/> <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white&labelColor=1F1F23" alt="Python"/> |
+| :--- | :--- | :---: |
+| **[OpenEngineer](https://github.com/DDharm007/OpenEngineer-Experimental)** | Autonomous software engineer — plans, codes, debugs and tests | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=1F1F23" alt="TypeScript"/> |
+| **[Frame-Ai](https://github.com/DDharm007/Frame-Ai)** | Cinematic agent that plans and builds visuals with you | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=1F1F23" alt="TypeScript"/> |
+| **[Meridian Bank](https://github.com/DDharm007/Bank-Management-Agentic-System)** | Agentic fraud investigation with multi-entity graph reasoning | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=1F1F23" alt="TypeScript"/> |
+| **[GoaRAG](https://github.com/DDharm007/GoaRAG-Model-using-GPT-OSS-120b)** | Voice-enabled RAG — React, Node.js, Nemotron, Qdrant | <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white&labelColor=1F1F23" alt="TypeScript"/> |
+| 📌 **[Mars&nbsp;Vision](https://github.com/DDharm007/mars-terrain-ai)** | Planetary terrain intelligence and anomaly detection | <img src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white&labelColor=1F1F23" alt="Jupyter"/> |
 
 ### 📱 Products &amp; Tools
 
 | Project | What it does | Stack |
-| :---: | :---: | :---: |
-| **[ghost-grid-nav](https://github.com/DDharm007/ghost-grid-nav)** | Offline, SQLCipher-encrypted maps for Android — no cloud, no tracking | <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white&labelColor=1F1F23" alt="Kotlin"/> |
-| **[strideo](https://github.com/DDharm007/strideo)** | Fitness tracking — GPS activity capture, workout analytics, health metrics | <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white&labelColor=1F1F23" alt="Kotlin"/> |
-| **[Gujju-Bhailang](https://github.com/DDharm007/Gujju-Bhailang)** | Programming language inspired by Gujarati speech, in Roman script | <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black&labelColor=1F1F23" alt="JavaScript"/> |
-
+| :--- | :--- | :---: |
+| **[ghost-grid-nav](https://github.com/DDharm007/ghost-grid-nav)** | Offline, encrypted maps for Android — no cloud, no tracking | <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white&labelColor=1F1F23" alt="Kotlin"/> |
+| **[strideo](https://github.com/DDharm007/strideo)** | Fitness tracking — GPS activity capture and workout analytics | <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white&labelColor=1F1F23" alt="Kotlin"/> |
+| **[Gujju-Bhailang](https://github.com/DDharm007/Gujju-Bhailang)** | Programming language inspired by Gujarati speech | <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black&labelColor=1F1F23" alt="JavaScript"/> |
 <p align="center"><sub>📌 = pinned on my profile · full list on the <a href="https://github.com/DDharm007?tab=repositories">repositories tab</a></sub></p>
-
-</div>
-
-<div align="center">
-
 ## 🌐 Live Demos
 
 <a href="https://nexconn-hackathon-fj2r.vercel.app/"><img src="https://img.shields.io/badge/Artisanale%20Marketplace-A855F7?style=for-the-badge&logo=vercel&logoColor=white&labelColor=0d1117" alt="Artisanale Marketplace"/></a>

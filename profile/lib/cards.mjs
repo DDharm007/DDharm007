@@ -122,7 +122,7 @@ export async function renderHeaderCard(config, faceData, theme) {
   const faceX = 48;
   const faceY = 50;
   const pitch = 8;
-  const sqSize = 6.5;
+  const sqSize = 7.0;
 
   const faceRects = [];
   for (let y = 0; y < gridSize; y += 1) {
@@ -288,20 +288,23 @@ export async function renderHeaderCard(config, faceData, theme) {
 }
 
 /**
- * 2. About Card (1280 x 312) — git log --graph
+ * 2. About Card (1280 x 352) — bio + git log --graph
  */
 export async function renderAboutCard(config, theme) {
   const W = 1280;
-  const H = 312;
+  const H = 352;
   const palette = config.colors[theme];
   const commits = config.about.slice(0, 4);
+  const bioText =
+    config.bio ||
+    `${config.shortName} — ${config.role} (${config.location})`;
 
-  const startY = 96;
+  const startY = 136;
   const rowGap = 54;
   const branchX = 56;
   const lineLen = (commits.length - 1) * rowGap;
 
-  let fontText = 'ABOUT // git log --graph --oneline (HEAD -> main) ';
+  let fontText = `ABOUT // git log --graph --oneline (HEAD -> main) ${bioText}`;
   const rowsXml = commits
     .map((c, idx) => {
       const y = startY + idx * rowGap;
@@ -326,6 +329,10 @@ export async function renderAboutCard(config, theme) {
     .join('\n  ');
 
   const css = `
+.bio-row {
+  opacity: 1;
+  animation: bioIn 12s ease-out infinite both;
+}
 .branch-line {
   stroke-dasharray: ${lineLen};
   stroke-dashoffset: 0;
@@ -335,6 +342,11 @@ export async function renderAboutCard(config, theme) {
   opacity: 1;
   transform: translateX(0);
   animation: rowIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+}
+@keyframes bioIn {
+  0% { opacity: 0; transform: translateY(-4px); }
+  7%, 82% { opacity: 1; transform: translateY(0); }
+  88%, 100% { opacity: 0; transform: translateY(-4px); }
 }
 @keyframes drawBranch {
   0% { stroke-dashoffset: ${lineLen}; }
@@ -351,13 +363,18 @@ export async function renderAboutCard(config, theme) {
   <rect x="36" y="28" width="12" height="12" rx="3" fill="${palette.squares[4]}"/>
   <text x="58" y="39" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="${palette.secondary}">ABOUT // git log --graph --oneline</text>
   <line x1="36" y1="54" x2="1244" y2="54" stroke="${palette.border}"/>
+  <g class="bio-row">
+    <rect x="44" y="68" width="1196" height="36" rx="8" fill="${palette.squares[0]}" fill-opacity="0.55" stroke="${palette.border}"/>
+    <rect x="56" y="81" width="10" height="10" rx="2" fill="${palette.squares[4]}"/>
+    <text x="76" y="91" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="${palette.text}">${esc(bioText)}</text>
+  </g>
   <line class="branch-line" x1="${branchX}" y1="${startY}" x2="${branchX}" y2="${startY + lineLen}" stroke="${palette.squares[2]}" stroke-width="3" stroke-linecap="round"/>
   ${rowsXml}`;
 
   return wrapSvg({
     width: W,
     height: H,
-    label: 'About — recent commits log',
+    label: `About — ${bioText}`,
     fontText,
     css,
     body,
@@ -831,23 +848,71 @@ export async function renderStreakCard(config, data, theme) {
   });
 }
 
+function buildBatchKeyframes(batchCount) {
+  const step = 100 / batchCount;
+  const rules = [];
+  for (let b = 0; b < batchCount; b += 1) {
+    const start = b * step;
+    const enter = start + step * 0.08;
+    const hold = start + step * 0.86;
+    const exit = start + step * 0.94;
+    if (b === 0) {
+      rules.push(`@keyframes batch0 {
+  0% { opacity: 0; transform: translateY(6px); }
+  ${enter.toFixed(2)}% { opacity: 1; transform: translateY(0); }
+  ${hold.toFixed(2)}% { opacity: 1; transform: translateY(0); }
+  ${exit.toFixed(2)}%, 100% { opacity: 0; transform: translateY(-6px); }
+}`);
+    } else {
+      rules.push(`@keyframes batch${b} {
+  0%, ${start.toFixed(2)}% { opacity: 0; transform: translateY(6px); }
+  ${enter.toFixed(2)}% { opacity: 1; transform: translateY(0); }
+  ${hold.toFixed(2)}% { opacity: 1; transform: translateY(0); }
+  ${exit.toFixed(2)}%, 100% { opacity: 0; transform: translateY(-6px); }
+}`);
+    }
+  }
+  return rules.join('\n');
+}
+
 /**
- * 7a. Projects Heading Card (1280 x 84)
+ * 7a. Projects Heading Card (1280 x 84) — synchronized tier indicator
  */
-export async function renderProjectsHeadingCard(config, theme) {
+export async function renderProjectsHeadingCard(config, batches, theme) {
   const W = 1280;
   const H = 84;
   const palette = config.colors[theme];
+  const totalProjects = batches.reduce((s, b) => s + b.length, 0);
+  const totalDur = batches.length * 6;
+  const title = `ALL PROJECTS // ${totalProjects} repos · top-level to low-level`;
+
+  let fontText = title;
+  const tierLabels = batches.map((batch, b) => {
+    const tier = batch[0]?.tier || `BATCH ${b + 1}`;
+    const label = `${String(b + 1).padStart(2, '0')}/${String(batches.length).padStart(2, '0')} · ${tier}`;
+    fontText += label;
+    return `<g class="tier-item batch-${b}">
+      <rect x="650" y="25" width="330" height="34" rx="8" fill="${palette.squares[0]}" stroke="${palette.border}"/>
+      <text x="815" y="47" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="12.5" font-weight="700" fill="${palette.squares[4]}">${esc(label)}</text>
+    </g>`;
+  });
 
   const mosaic = [];
-  for (let i = 0; i < 16; i += 1) {
+  for (let i = 0; i < 14; i += 1) {
     const shade = (i % 4) + 1;
-    const x = 960 + i * 17;
-    const delay = (i * 0.05).toFixed(2);
+    const x = 1004 + i * 17;
+    const delay = (i * 0.04).toFixed(2);
     mosaic.push(
       `<rect class="mos-sq" style="animation-delay:${delay}s" x="${x}" y="35" width="12" height="12" rx="2.5" fill="${palette.squares[shade]}"/>`
     );
   }
+
+  const batchRules = buildBatchKeyframes(batches.length);
+  const batchClasses = batches
+    .map(
+      (_, b) => `.batch-${b} { opacity: ${b === 0 ? 1 : 0}; animation: batch${b} ${totalDur}s ease-in-out infinite; }`
+    )
+    .join('\n');
 
   const css = `
 .mos-sq {
@@ -855,71 +920,112 @@ export async function renderProjectsHeadingCard(config, theme) {
   transform: scale(1);
   transform-box: fill-box;
   transform-origin: center;
-  animation: mosPop 11s ease-out infinite both;
+  animation: mosPop 6s ease-out infinite both;
 }
+${batchClasses}
+${batchRules}
 @keyframes mosPop {
   0% { opacity: 0; transform: scale(0.3); }
-  8%, 82% { opacity: 1; transform: scale(1); }
-  88%, 100% { opacity: 0; transform: scale(0.3); }
+  14%, 84% { opacity: 1; transform: scale(1); }
+  92%, 100% { opacity: 0; transform: scale(0.3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .batch-0 { opacity: 1 !important; }
+  ${batches.slice(1).map((_, i) => `.batch-${i + 1}`).join(', ')} { opacity: 0 !important; }
 }`;
 
-  const text = `FEATURED PROJECTS // ${config.projects.length} repositories`;
   const body = `  ${cardBaseRect(W, H, palette)}
   <rect x="36" y="34" width="14" height="14" rx="3" fill="${palette.squares[4]}"/>
-  <text x="62" y="46" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" fill="${palette.text}">${esc(text)}</text>
+  <text x="62" y="47" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" fill="${palette.text}">${esc(title)}</text>
+  ${tierLabels.join('\n  ')}
   ${mosaic.join('')}`;
 
   return wrapSvg({
     width: W,
     height: H,
-    label: 'Featured Projects',
-    fontText: text,
+    label: title,
+    fontText,
     css,
     body,
   });
 }
 
 /**
- * 7b. Individual Project Card (630 x 220)
+ * 7b. Individual Synchronized Multi-Repo Project Card (630 x 220)
+ * Simultaneously switches across batches from top-level to low-level every 6s.
  */
-export async function renderProjectCard(config, project, index, theme) {
+export async function renderProjectCard(config, slotProjects, slotIndex, theme) {
   const W = 630;
   const H = 220;
   const palette = config.colors[theme];
+  const batchCount = slotProjects.length;
+  const totalDur = batchCount * 6;
 
-  const descLines = wrapText(project.description, 58, 2);
-  const tags = (project.tags || []).slice(0, 3);
-  let fontText = `${project.name}${descLines.join('')}${project.language}${tags.join('')}`;
+  let fontText = '';
 
-  // Corner 5x3 square mosaic accent
+  // Corner 5x3 square mosaic accent (runs in sync with 6s per batch)
   const mosaic = [];
   for (let r = 0; r < 3; r += 1) {
     for (let c = 0; c < 5; c += 1) {
-      const active = (r + c + index) % 2 === 0;
+      const active = (r + c + slotIndex) % 2 === 0;
       const shade = active ? ((r + c) % 3) + 2 : 0;
       const x = 516 + c * 16;
       const y = 26 + r * 16;
-      const delay = (index * 0.1 + (r + c) * 0.05).toFixed(2);
+      const delay = (slotIndex * 0.08 + (r + c) * 0.04).toFixed(2);
       mosaic.push(
         `<rect class="p-sq" style="animation-delay:${delay}s" x="${x}" y="${y}" width="12" height="12" rx="2.5" fill="${palette.squares[shade]}" opacity="${active ? '0.95' : '0.35'}"/>`
       );
     }
   }
 
-  // Tag pills at bottom right
-  let tagX = 210;
-  const tagsXml = tags
-    .map((tag, ti) => {
-      const w = Math.max(54, tag.length * 7.8 + 20);
-      const x = tagX;
-      tagX += w + 8;
-      const delay = (0.28 + ti * 0.08).toFixed(2);
-      return `<g class="p-pop" style="animation-delay:${delay}s">
-    <rect x="${x}" y="162" width="${w}" height="26" rx="6" fill="${palette.squares[0]}" stroke="${palette.border}"/>
-    <text x="${x + w / 2}" y="179" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="${palette.secondary}">${esc(tag)}</text>
+  const layersXml = slotProjects
+    .map((project, b) => {
+      const descLines = wrapText(
+        project.description || `${project.language} project in DDharm007.`,
+        58,
+        2
+      );
+      const tags = (project.tags || []).slice(0, 3);
+      const shortTier = (project.tier || '').split('·')[0].trim() || `TIER ${b + 1}`;
+      fontText += `${project.name}${descLines.join('')}${project.language}${tags.join('')}${shortTier}`;
+
+      let tagX = 204;
+      const tagsXml = tags
+        .map((tag) => {
+          const w = Math.max(54, tag.length * 7.8 + 18);
+          const x = tagX;
+          tagX += w + 8;
+          return `<g>
+      <rect x="${x}" y="162" width="${w}" height="26" rx="6" fill="${palette.squares[0]}" stroke="${palette.border}"/>
+      <text x="${x + w / 2}" y="179" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="${palette.secondary}">${esc(tag)}</text>
+    </g>`;
+        })
+        .join('\n    ');
+
+      return `<g class="batch-${b}">
+    <rect x="28" y="31" width="14" height="14" rx="3" fill="${palette.squares[4]}"/>
+    <text x="52" y="44" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700" fill="${palette.text}">${esc(project.name)}</text>
+    <rect x="410" y="26" width="92" height="22" rx="5" fill="${palette.squares[0]}" stroke="${palette.border}"/>
+    <text x="456" y="41" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="${palette.squares[4]}">${esc(shortTier)}</text>
+    ${descLines
+      .map(
+        (line, li) =>
+          `<text x="28" y="${88 + li * 24}" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="${palette.secondary}">${esc(line)}</text>`
+      )
+      .join('\n    ')}
+    <rect x="28" y="168" width="12" height="12" rx="3" fill="${palette.squares[3]}"/>
+    <text x="48" y="179" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="${palette.text}">${esc(project.language)}</text>
+    ${tagsXml}
   </g>`;
     })
     .join('\n  ');
+
+  const batchRules = buildBatchKeyframes(batchCount);
+  const batchClasses = slotProjects
+    .map(
+      (_, b) => `.batch-${b} { opacity: ${b === 0 ? 1 : 0}; animation: batch${b} ${totalDur}s ease-in-out infinite; }`
+    )
+    .join('\n');
 
   const css = `
 .p-sq {
@@ -927,47 +1033,28 @@ export async function renderProjectCard(config, project, index, theme) {
   transform: scale(1);
   transform-box: fill-box;
   transform-origin: center;
-  animation: pPop 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+  animation: pPop 6s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
 }
-.p-pop {
-  opacity: 1;
-  animation: pFade 11s ease-out infinite both;
-}
+${batchClasses}
+${batchRules}
 @keyframes pPop {
   0% { opacity: 0; transform: scale(0.25); }
-  8%, 82% { opacity: 1; transform: scale(1); }
-  88%, 100% { opacity: 0; transform: scale(0.25); }
+  12%, 86% { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(0.25); }
 }
-@keyframes pFade {
-  0% { opacity: 0; transform: translateY(6px); }
-  8%, 82% { opacity: 1; transform: translateY(0); }
-  88%, 100% { opacity: 0; transform: translateY(6px); }
+@media (prefers-reduced-motion: reduce) {
+  .batch-0 { opacity: 1 !important; }
+  ${slotProjects.slice(1).map((_, i) => `.batch-${i + 1}`).join(', ')} { opacity: 0 !important; }
 }`;
 
   const body = `  ${cardBaseRect(W, H, palette)}
   <g>${mosaic.join('')}</g>
-  <g class="p-pop" style="animation-delay:0.08s">
-    <rect x="28" y="31" width="14" height="14" rx="3" fill="${palette.squares[4]}"/>
-    <text x="52" y="44" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700" fill="${palette.text}">${esc(project.name)}</text>
-  </g>
-  <g class="p-pop" style="animation-delay:0.18s">
-    ${descLines
-      .map(
-        (line, li) =>
-          `<text x="28" y="${88 + li * 24}" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="${palette.secondary}">${esc(line)}</text>`
-      )
-      .join('\n    ')}
-  </g>
-  <g class="p-pop" style="animation-delay:0.24s">
-    <rect x="28" y="168" width="12" height="12" rx="3" fill="${palette.squares[3]}"/>
-    <text x="48" y="179" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="${palette.text}">${esc(project.language)}</text>
-  </g>
-  ${tagsXml}`;
+  ${layersXml}`;
 
   return wrapSvg({
     width: W,
     height: H,
-    label: `${project.name} (${project.language}) — ${project.description}`,
+    label: `Repositories: ${slotProjects.map((p) => p.name).join(' / ')}`,
     fontText,
     css,
     body,

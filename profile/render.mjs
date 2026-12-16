@@ -43,22 +43,59 @@ function escAttr(str) {
 }
 
 function pictureTag(name, { width, alt }) {
-  return `<picture>
-    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg" />
-    <img src="profile/cards/${name}-light.svg" alt="${escAttr(alt)}" width="${width}" />
-  </picture>`;
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg" /><img src="profile/cards/${name}-light.svg" alt="${escAttr(alt)}" width="${width}" /></picture>`;
 }
 
-function buildReadme(config, data) {
-  const projects = config.projects.slice(0, 4);
-  const links = config.links.slice(0, 4);
+/**
+ * Merge configured tiered projects (top-level -> low-level) with any newly discovered public repos.
+ */
+function buildProjectBatches(config, data) {
+  const configured = [...(config.projects || [])];
+  const seenUrls = new Set(configured.map((p) => p.url.toLowerCase()));
+  const seenNames = new Set(configured.map((p) => p.name.toLowerCase()));
 
-  const projectLink = (idx) => {
-    const p = projects[idx];
-    return `<a href="${p.url}">${pictureTag(`project-${idx + 1}`, {
+  if (Array.isArray(data.repositories)) {
+    for (const repo of data.repositories) {
+      if (repo.name.toLowerCase() === config.username.toLowerCase()) continue;
+      if (seenUrls.has((repo.url || '').toLowerCase()) || seenNames.has(repo.name.toLowerCase())) {
+        continue;
+      }
+      if (!repo.description) continue;
+      const lang = (repo.language || '').toLowerCase();
+      const tier =
+        lang === 'rust' || lang === 'c' || lang === 'c++' || lang === 'kotlin'
+          ? 'LOW-LEVEL · NATIVE & SYSTEMS'
+          : 'REPOS · ADDITIONAL';
+      configured.push({
+        name: repo.name,
+        tier,
+        url: repo.url,
+        description: repo.description,
+        language: repo.language || 'Code',
+        tags: repo.tags?.length ? repo.tags : [lang || 'repo'],
+      });
+    }
+  }
+
+  // Pad to multiple of 4 so all 4 project slots stay populated on every synchronized batch
+  const usable = configured.slice(0, Math.floor(configured.length / 4) * 4 || Math.min(4, configured.length));
+  const batches = [];
+  for (let i = 0; i < usable.length; i += 4) {
+    batches.push(usable.slice(i, i + 4));
+  }
+  return batches;
+}
+
+function buildReadme(config, data, batches) {
+  const links = config.links.slice(0, 4);
+  const repoTabUrl = `https://github.com/${config.username}?tab=repositories`;
+
+  const projectSlot = (slotIdx) => {
+    const slotItems = batches.map((b) => b[slotIdx]).filter(Boolean);
+    const names = slotItems.map((p) => p.name).join(' / ');
+    return `<a href="${repoTabUrl}">${pictureTag(`project-${slotIdx + 1}`, {
       width: '49%',
-      alt: `${p.name} (${p.language}) — ${p.description}`,
+      alt: `Projects: ${names}`,
     })}</a>`;
   };
 
@@ -71,75 +108,53 @@ function buildReadme(config, data) {
   };
 
   const statsAltSuffix = data.isSample ? ' (sample data)' : '';
+  const totalRepos = batches.reduce((s, b) => s + b.length, 0);
 
   return `<div align="center">
 
-<p>
-  ${pictureTag('header', {
+<p>${pictureTag('header', {
     width: '100%',
     alt: `${config.shortName} — ${config.role} (${config.location})`,
-  })}
-</p>
+  })}</p>
 
-<p>
-  ${pictureTag('about', {
+<p>${pictureTag('about', {
     width: '100%',
-    alt: 'About me as git log commits',
-  })}
-</p>
+    alt: config.bio || 'About me as git log commits',
+  })}</p>
 
-<p>
-  ${pictureTag('stack', {
+<p>${pictureTag('stack', {
     width: '100%',
     alt: `Tech stack: ${config.stack.map((s) => s.name).join(', ')}`,
-  })}
-</p>
+  })}</p>
 
-<p>
-  ${pictureTag('stats', {
+<p>${pictureTag('stats', {
     width: '49%',
     alt: `GitHub stats: ${data.commits} commits, ${data.pullRequests} PRs, ${data.issues} issues, ${data.stars} stars, ${data.repos} repos${statsAltSuffix}`,
-  })}
-  ${pictureTag('languages', {
+  })} ${pictureTag('languages', {
     width: '49%',
     alt: `Top programming languages${statsAltSuffix}`,
-  })}
-</p>
+  })}</p>
 
-<p>
-  ${pictureTag('streak', {
+<p>${pictureTag('streak', {
     width: '100%',
     alt: `Contribution graph and streak: ${data.totalContributions} contributions, longest streak ${data.longestStreak?.count ?? 0} days${statsAltSuffix}`,
-  })}
-</p>
+  })}</p>
 
-<p>
-  ${pictureTag('projects-heading', {
+<p>${pictureTag('projects-heading', {
     width: '100%',
-    alt: 'Featured Projects',
-  })}
-</p>
+    alt: `All Projects (${totalRepos} repositories, top-level to low-level)`,
+  })}</p>
 
-<p>
-  ${projectLink(0)}
-  ${projectLink(1)}
-</p>
+<p>${projectSlot(0)} ${projectSlot(1)}</p>
 
-<p>
-  ${projectLink(2)}
-  ${projectLink(3)}
-</p>
+<p>${projectSlot(2)} ${projectSlot(3)}</p>
 
-<p>
-  ${links.map((_, idx) => linkButton(idx)).join('\n  ')}
-</p>
+<p>${links.map((_, idx) => linkButton(idx)).join(' ')}</p>
 
-<p>
-  ${pictureTag('footer', {
+<p>${pictureTag('footer', {
     width: '100%',
     alt: 'git push origin main — Everything up-to-date',
-  })}
-</p>
+  })}</p>
 
 </div>
 `;
@@ -150,6 +165,7 @@ async function main() {
   const data = await loadGitHubData(config.username);
   const avatarPath = path.resolve(ROOT_DIR, config.avatar);
   const faceData = await buildFaceGrid(avatarPath, { gridSize: 40 });
+  const batches = buildProjectBatches(config, data);
 
   await fs.mkdir(CARDS_DIR, { recursive: true });
 
@@ -162,15 +178,16 @@ async function main() {
       ['stats', theme, await renderStatsCard(config, data, theme)],
       ['languages', theme, await renderLanguagesCard(config, data, theme)],
       ['streak', theme, await renderStreakCard(config, data, theme)],
-      ['projects-heading', theme, await renderProjectsHeadingCard(config, theme)],
+      ['projects-heading', theme, await renderProjectsHeadingCard(config, batches, theme)],
       ['footer', theme, await renderFooterCard(config, theme)]
     );
 
-    for (let i = 0; i < Math.min(4, config.projects.length); i += 1) {
+    for (let slot = 0; slot < 4; slot += 1) {
+      const slotProjects = batches.map((b) => b[slot]).filter(Boolean);
       outputs.push([
-        `project-${i + 1}`,
+        `project-${slot + 1}`,
         theme,
-        await renderProjectCard(config, config.projects[i], i, theme),
+        await renderProjectCard(config, slotProjects, slot, theme),
       ]);
     }
 
@@ -189,10 +206,10 @@ async function main() {
     )
   );
 
-  const readme = buildReadme(config, data);
+  const readme = buildReadme(config, data, batches);
   await fs.writeFile(README_PATH, readme, 'utf8');
 
-  console.log(`Rendered ${outputs.length} SVG cards into profile/cards/ and updated README.md`);
+  console.log(`Rendered ${outputs.length} SVG cards (${batches.length} project tiers) into profile/cards/ and updated README.md`);
 }
 
 main().catch((err) => {

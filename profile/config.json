@@ -4,21 +4,22 @@
   "role": "Full-stack developer building AI agents, RAG pipelines & cinematic web products",
   "location": "Vadodara, India",
   "avatar": "profile/avatar.jpg",
+  "bio": "Dharm Patel — Full-stack developer from Vadodara, India, and founder of Craftorā. Less talk. More shipping.",
   "about": [
     {
-      "message": "feat: build Studioo visual full-stack code exporter & Craftora products",
+      "message": "feat(craftora): building Studioo, AI agents, RAG pipelines & automation",
       "date": "Today"
     },
     {
-      "message": "chore: explore mechanistic interpretability & agent workflow verification",
+      "message": "perf(core): deep in cybersecurity, machine learning & DSA",
       "date": "This week"
     },
     {
-      "message": "ship: release BAZZ, Synthesis-1 & Orbital-Sentinel platforms",
+      "message": "ship(repos): released BAZZ, Synthesis-1, Orbital-Sentinel & Axis",
       "date": "Last month"
     },
     {
-      "message": "init: start shipping full-stack web apps, security tools & ML pipelines",
+      "message": "init(dharm): building products, breaking limits, automating the future",
       "date": "2024"
     }
   ],
@@ -43,31 +44,131 @@
   "projects": [
     {
       "name": "Axis",
+      "tier": "TOP-LEVEL · AI & AGENTS",
       "url": "https://github.com/DDharm007/Axis",
-      "description": "Turns natural-language requests into graph-guided coding workflows for AI agents.",
+      "description": "Graph-guided coding workflow skill for AI agents with plan & evidence verification.",
       "language": "TypeScript",
       "tags": ["agent-skills", "workflows", "verification"]
     },
     {
       "name": "Synthesis-1",
+      "tier": "TOP-LEVEL · AI & AGENTS",
       "url": "https://github.com/DDharm007/Synthesis-1",
       "description": "Local-first neural network observatory to inspect, trace, and test self-healing.",
       "language": "Python",
       "tags": ["interpretability", "neural-nets", "transformers"]
     },
     {
+      "name": "EON",
+      "tier": "TOP-LEVEL · AI & AGENTS",
+      "url": "https://github.com/DDharm007/EON",
+      "description": "Autonomous multi-agent civilization simulator in a prehistoric 2D pixel world.",
+      "language": "TypeScript",
+      "tags": ["multi-agent", "simulation", "pixel-art"]
+    },
+    {
+      "name": "OpenEngineer",
+      "tier": "TOP-LEVEL · AI & AGENTS",
+      "url": "https://github.com/DDharm007/OpenEngineer-Experimental",
+      "description": "Autonomous software engineer that plans, codes, debugs, and tests full-stack apps.",
+      "language": "TypeScript",
+      "tags": ["agentic-ai", "autonomous", "nextjs"]
+    },
+    {
+      "name": "Frame-Ai",
+      "tier": "MID-LEVEL · PLATFORMS & RAG",
+      "url": "https://github.com/DDharm007/Frame-Ai",
+      "description": "Open-source cinematic agent that plans, creates, and builds visuals with you.",
+      "language": "TypeScript",
+      "tags": ["generative-ai", "ffmpeg", "llm"]
+    },
+    {
       "name": "Orbital-Sentinel",
+      "tier": "MID-LEVEL · PLATFORMS & RAG",
       "url": "https://github.com/DDharm007/Orbital-Sentinel",
       "description": "Spacecraft telemetry platform detecting anomalies in NASA SMAP & MSL data.",
       "language": "Python",
       "tags": ["anomaly-detection", "nasa", "time-series"]
     },
     {
+      "name": "Meridian Bank",
+      "tier": "MID-LEVEL · PLATFORMS & RAG",
+      "url": "https://github.com/DDharm007/Bank-Management-Agentic-System",
+      "description": "Agentic banking fraud investigation with multi-entity graph reasoning.",
+      "language": "TypeScript",
+      "tags": ["fraud-detection", "graph-ai", "agentic"]
+    },
+    {
+      "name": "GoaRAG",
+      "tier": "MID-LEVEL · PLATFORMS & RAG",
+      "url": "https://github.com/DDharm007/GoaRAG-Model-using-GPT-OSS-120b",
+      "description": "Voice-enabled hybrid BM25 & semantic RAG built with Nemotron and Qdrant.",
+      "language": "TypeScript",
+      "tags": ["rag", "hybrid-search", "qdrant"]
+    },
+    {
+      "name": "Sentinel",
+      "tier": "SYSTEMS · SECURITY & EDR",
+      "url": "https://github.com/DDharm007/Sentinel",
+      "description": "Runtime governance for AI agents with signed intent plans & scoped permissions.",
+      "language": "TypeScript",
+      "tags": ["ai-security", "capability-auth", "runtime"]
+    },
+    {
+      "name": "Andhak-SOC",
+      "tier": "SYSTEMS · SECURITY & EDR",
+      "url": "https://github.com/DDharm007/Andhak-SOC",
+      "description": "Local-first SOC console with YARA-X rules for threat monitoring & incident response.",
+      "language": "Python",
+      "tags": ["soc", "yara-x", "incident-response"]
+    },
+    {
+      "name": "Andhak-EDR",
+      "tier": "SYSTEMS · SECURITY & EDR",
+      "url": "https://github.com/DDharm007/Andhak-EDR",
+      "description": "Endpoint detection and response engine built with Rust and Python.",
+      "language": "Python",
+      "tags": ["edr", "malware-analysis", "endpoint"]
+    },
+    {
+      "name": "brahm",
+      "tier": "SYSTEMS · SECURITY & EDR",
+      "url": "https://github.com/DDharm007/brahm",
+      "description": "Deterministic Rust AST reverse-engineering and adversarial honeypot framework.",
+      "language": "Rust",
+      "tags": ["rust", "tree-sitter", "honeypot"]
+    },
+    {
       "name": "bazz",
+      "tier": "LOW-LEVEL · NATIVE & RUNTIME",
       "url": "https://github.com/DDharm007/bazz",
-      "description": "Universal wireless audio companion for Android with 3D earbud view & EQ.",
+      "description": "Universal Android wireless audio companion with BLE proximity & 3D earbud view.",
       "language": "Kotlin",
       "tags": ["android", "bluetooth", "audio"]
+    },
+    {
+      "name": "ghost-grid-nav",
+      "tier": "LOW-LEVEL · NATIVE & RUNTIME",
+      "url": "https://github.com/DDharm007/ghost-grid-nav",
+      "description": "100% offline, SQLCipher-encrypted Google Maps alternative for Android.",
+      "language": "Kotlin",
+      "tags": ["kotlin", "sqlcipher", "offline-maps"]
+    },
+    {
+      "name": "Zero-Disk",
+      "tier": "LOW-LEVEL · NATIVE & RUNTIME",
+      "url": "https://github.com/DDharm007/Zero-Disk",
+      "description": "Low-level zero-disk systems tooling written in Rust.",
+      "language": "Rust",
+      "tags": ["rust", "systems", "zero-disk"]
+    },
+    {
+      "name": "Gujju-Bhailang",
+      "tier": "LOW-LEVEL · NATIVE & RUNTIME",
+      "url": "https://github.com/DDharm007/Gujju-Bhailang",
+      "description": "Custom programming language, lexer & interpreter inspired by Gujarati speech.",
+      "language": "JavaScript",
+      "tags": ["compiler", "interpreter", "language"]
     }
   ],
   "links": [

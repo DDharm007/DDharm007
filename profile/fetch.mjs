@@ -56,7 +56,20 @@ const REPOS_QUERY = `
         }
         nodes {
           name
+          url
+          description
+          pushedAt
           stargazerCount
+          primaryLanguage {
+            name
+          }
+          repositoryTopics(first: 5) {
+            nodes {
+              topic {
+                name
+              }
+            }
+          }
           languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
             edges {
               size
@@ -164,6 +177,7 @@ async function main() {
   }
 
   const langMap = new Map();
+  const repoList = [];
   let stars = 0;
   let repoTotalCount = 0;
   let cursor = null;
@@ -176,6 +190,15 @@ async function main() {
 
     for (const repo of repos.nodes) {
       stars += repo.stargazerCount;
+      repoList.push({
+        name: repo.name,
+        url: repo.url,
+        description: repo.description || '',
+        pushedAt: repo.pushedAt,
+        stars: repo.stargazerCount,
+        language: repo.primaryLanguage?.name || 'Markdown',
+        tags: (repo.repositoryTopics?.nodes || []).map((n) => n.topic.name).slice(0, 3),
+      });
       for (const edge of repo.languages.edges) {
         const prev = langMap.get(edge.node.name) || {
           name: edge.node.name,
@@ -216,6 +239,7 @@ async function main() {
     longestStreak: streaks.longestStreak,
     calendarWeeks: calendar.weeks,
     languages,
+    repositories: repoList,
   };
 
   await fs.mkdir(DATA_DIR, { recursive: true });

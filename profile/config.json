@@ -1,0 +1,117 @@
+{
+  "username": "DDharm007",
+  "shortName": "DHARM",
+  "role": "Full-stack developer building AI agents, RAG pipelines & cinematic web products",
+  "location": "Vadodara, India",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    {
+      "message": "feat: build Studioo visual full-stack code exporter & Craftora products",
+      "date": "Today"
+    },
+    {
+      "message": "chore: explore mechanistic interpretability & agent workflow verification",
+      "date": "This week"
+    },
+    {
+      "message": "ship: release BAZZ, Synthesis-1 & Orbital-Sentinel platforms",
+      "date": "Last month"
+    },
+    {
+      "message": "init: start shipping full-stack web apps, security tools & ML pipelines",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    { "name": "TypeScript", "slug": "typescript" },
+    { "name": "JavaScript", "slug": "javascript" },
+    { "name": "Python", "slug": "python" },
+    { "name": "Rust", "slug": "rust" },
+    { "name": "Kotlin", "slug": "kotlin" },
+    { "name": "React", "slug": "react" },
+    { "name": "Next.js", "slug": "nextdotjs" },
+    { "name": "Vite", "slug": "vite" },
+    { "name": "Tailwind CSS", "slug": "tailwindcss" },
+    { "name": "Node.js", "slug": "nodedotjs" },
+    { "name": "PostgreSQL", "slug": "postgresql" },
+    { "name": "MongoDB", "slug": "mongodb" },
+    { "name": "Redis", "slug": "redis" },
+    { "name": "Docker", "slug": "docker" },
+    { "name": "PyTorch", "slug": "pytorch" },
+    { "name": "TensorFlow", "slug": "tensorflow" }
+  ],
+  "projects": [
+    {
+      "name": "Axis",
+      "url": "https://github.com/DDharm007/Axis",
+      "description": "Turns natural-language requests into graph-guided coding workflows for AI agents.",
+      "language": "TypeScript",
+      "tags": ["agent-skills", "workflows", "verification"]
+    },
+    {
+      "name": "Synthesis-1",
+      "url": "https://github.com/DDharm007/Synthesis-1",
+      "description": "Local-first neural network observatory to inspect, trace, and test self-healing.",
+      "language": "Python",
+      "tags": ["interpretability", "neural-nets", "transformers"]
+    },
+    {
+      "name": "Orbital-Sentinel",
+      "url": "https://github.com/DDharm007/Orbital-Sentinel",
+      "description": "Spacecraft telemetry platform detecting anomalies in NASA SMAP & MSL data.",
+      "language": "Python",
+      "tags": ["anomaly-detection", "nasa", "time-series"]
+    },
+    {
+      "name": "bazz",
+      "url": "https://github.com/DDharm007/bazz",
+      "description": "Universal wireless audio companion for Android with 3D earbud view & EQ.",
+      "language": "Kotlin",
+      "tags": ["android", "bluetooth", "audio"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@dharmpatell_",
+      "url": "https://www.instagram.com/dharmpatell_/",
+      "slug": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "DDharm007",
+      "url": "https://github.com/DDharm007",
+      "slug": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "dharm-patel",
+      "url": "https://www.linkedin.com/in/dharm-patel-333752382/",
+      "slug": "linkedin"
+    },
+    {
+      "label": "Email",
+      "handle": "dharm.hitesh7a",
+      "url": "mailto:dharm.hitesh7a@gmail.com",
+      "slug": "mail"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#F9F5FF",
+      "border": "#E4D8F8",
+      "text": "#160B24",
+      "secondary": "#6C5A82",
+      "squares": ["#EDE5F9", "#D8B4FE", "#A855F7", "#7E22CE", "#4C1D95"],
+      "faceShades": ["#EDE5F9", "#E9D5FF", "#D8B4FE", "#C084FC", "#A855F7", "#7E22CE", "#581C87", "#2E1065"]
+    },
+    "dark": {
+      "card": "#0D0A14",
+      "border": "#2A1E3D",
+      "text": "#F9F5FF",
+      "secondary": "#A494BA",
+      "squares": ["#1B132B", "#3B1A6B", "#6D28D9", "#9333EA", "#C084FC"],
+      "faceShades": ["#1B132B", "#2E1654", "#4C1D95", "#6D28D9", "#9333EA", "#A855F7", "#C084FC", "#E9D5FF"]
+    }
+  }
+}

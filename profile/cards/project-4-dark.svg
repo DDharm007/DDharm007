@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="220" viewBox="0 0 630 220" fill="none" role="img" aria-label="bazz (Kotlin) — Universal wireless audio companion for Android with 3D earbud view &amp; EQ.">
+  <style><![CDATA[
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url('data:font/woff2;base64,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') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  src: url('data:font/woff2;base64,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') format('woff2');
+}
+
+.p-sq {
+  opacity: 1;
+  transform: scale(1);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pPop 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+}
+.p-pop {
+  opacity: 1;
+  animation: pFade 11s ease-out infinite both;
+}
+@keyframes pPop {
+  0% { opacity: 0; transform: scale(0.25); }
+  8%, 82% { opacity: 1; transform: scale(1); }
+  88%, 100% { opacity: 0; transform: scale(0.25); }
+}
+@keyframes pFade {
+  0% { opacity: 0; transform: translateY(6px); }
+  8%, 82% { opacity: 1; transform: translateY(0); }
+  88%, 100% { opacity: 0; transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+  ]]></style>
+  <rect x="0.5" y="0.5" width="629" height="219" rx="16" fill="#0D0A14" stroke="#2A1E3D"/>
+  <g><rect class="p-sq" style="animation-delay:0.30s" x="516" y="26" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.35s" x="532" y="26" width="12" height="12" rx="2.5" fill="#9333EA" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.40s" x="548" y="26" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.45s" x="564" y="26" width="12" height="12" rx="2.5" fill="#6D28D9" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.50s" x="580" y="26" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.35s" x="516" y="42" width="12" height="12" rx="2.5" fill="#9333EA" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.40s" x="532" y="42" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.45s" x="548" y="42" width="12" height="12" rx="2.5" fill="#6D28D9" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.50s" x="564" y="42" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.55s" x="580" y="42" width="12" height="12" rx="2.5" fill="#C084FC" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.40s" x="516" y="58" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.45s" x="532" y="58" width="12" height="12" rx="2.5" fill="#6D28D9" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.50s" x="548" y="58" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.55s" x="564" y="58" width="12" height="12" rx="2.5" fill="#C084FC" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.60s" x="580" y="58" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/></g>
+  <g class="p-pop" style="animation-delay:0.08s">
+    <rect x="28" y="31" width="14" height="14" rx="3" fill="#C084FC"/>
+    <text x="52" y="44" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700" fill="#F9F5FF">bazz</text>
+  </g>
+  <g class="p-pop" style="animation-delay:0.18s">
+    <text x="28" y="88" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#A494BA">Universal wireless audio companion for Android with 3D</text>
+    <text x="28" y="112" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#A494BA">earbud view &amp; EQ.</text>
+  </g>
+  <g class="p-pop" style="animation-delay:0.24s">
+    <rect x="28" y="168" width="12" height="12" rx="3" fill="#9333EA"/>
+    <text x="48" y="179" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="#F9F5FF">Kotlin</text>
+  </g>
+  <g class="p-pop" style="animation-delay:0.28s">
+    <rect x="210" y="162" width="74.6" height="26" rx="6" fill="#1B132B" stroke="#2A1E3D"/>
+    <text x="247.3" y="179" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#A494BA">android</text>
+  </g>
+  <g class="p-pop" style="animation-delay:0.36s">
+    <rect x="292.6" y="162" width="90.2" height="26" rx="6" fill="#1B132B" stroke="#2A1E3D"/>
+    <text x="337.70000000000005" y="179" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#A494BA">bluetooth</text>
+  </g>
+  <g class="p-pop" style="animation-delay:0.44s">
+    <rect x="390.8" y="162" width="59" height="26" rx="6" fill="#1B132B" stroke="#2A1E3D"/>
+    <text x="420.3" y="179" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#A494BA">audio</text>
+  </g>
+</svg>

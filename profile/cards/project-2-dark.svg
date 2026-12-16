@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="220" viewBox="0 0 630 220" fill="none" role="img" aria-label="Synthesis-1 (Python) — Local-first neural network observatory to inspect, trace, and test self-healing.">
+  <style><![CDATA[
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url('data:font/woff2;base64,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') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  src: url('data:font/woff2;base64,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') format('woff2');
+}
+
+.p-sq {
+  opacity: 1;
+  transform: scale(1);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pPop 11s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+}
+.p-pop {
+  opacity: 1;
+  animation: pFade 11s ease-out infinite both;
+}
+@keyframes pPop {
+  0% { opacity: 0; transform: scale(0.25); }
+  8%, 82% { opacity: 1; transform: scale(1); }
+  88%, 100% { opacity: 0; transform: scale(0.25); }
+}
+@keyframes pFade {
+  0% { opacity: 0; transform: translateY(6px); }
+  8%, 82% { opacity: 1; transform: translateY(0); }
+  88%, 100% { opacity: 0; transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+  ]]></style>
+  <rect x="0.5" y="0.5" width="629" height="219" rx="16" fill="#0D0A14" stroke="#2A1E3D"/>
+  <g><rect class="p-sq" style="animation-delay:0.10s" x="516" y="26" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.15s" x="532" y="26" width="12" height="12" rx="2.5" fill="#9333EA" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.20s" x="548" y="26" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.25s" x="564" y="26" width="12" height="12" rx="2.5" fill="#6D28D9" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.30s" x="580" y="26" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.15s" x="516" y="42" width="12" height="12" rx="2.5" fill="#9333EA" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.20s" x="532" y="42" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.25s" x="548" y="42" width="12" height="12" rx="2.5" fill="#6D28D9" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.30s" x="564" y="42" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.35s" x="580" y="42" width="12" height="12" rx="2.5" fill="#C084FC" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.20s" x="516" y="58" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.25s" x="532" y="58" width="12" height="12" rx="2.5" fill="#6D28D9" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.30s" x="548" y="58" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/><rect class="p-sq" style="animation-delay:0.35s" x="564" y="58" width="12" height="12" rx="2.5" fill="#C084FC" opacity="0.95"/><rect class="p-sq" style="animation-delay:0.40s" x="580" y="58" width="12" height="12" rx="2.5" fill="#1B132B" opacity="0.35"/></g>
+  <g class="p-pop" style="animation-delay:0.08s">
+    <rect x="28" y="31" width="14" height="14" rx="3" fill="#C084FC"/>
+    <text x="52" y="44" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700" fill="#F9F5FF">Synthesis-1</text>
+  </g>
+  <g class="p-pop" style="animation-delay:0.18s">
+    <text x="28" y="88" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#A494BA">Local-first neural network observatory to inspect, trace,</text>
+    <text x="28" y="112" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#A494BA">and test self-healing.</text>
+  </g>
+  <g class="p-pop" style="animation-delay:0.24s">
+    <rect x="28" y="168" width="12" height="12" rx="3" fill="#9333EA"/>
+    <text x="48" y="179" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="#F9F5FF">Python</text>
+  </g>
+  <g class="p-pop" style="animation-delay:0.28s">
+    <rect x="210" y="162" width="144.8" height="26" rx="6" fill="#1B132B" stroke="#2A1E3D"/>
+    <text x="282.4" y="179" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#A494BA">interpretability</text>
+  </g>
+  <g class="p-pop" style="animation-delay:0.36s">
+    <rect x="362.8" y="162" width="105.8" height="26" rx="6" fill="#1B132B" stroke="#2A1E3D"/>
+    <text x="415.7" y="179" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#A494BA">neural-nets</text>
+  </g>
+  <g class="p-pop" style="animation-delay:0.44s">
+    <rect x="476.6" y="162" width="113.6" height="26" rx="6" fill="#1B132B" stroke="#2A1E3D"/>
+    <text x="533.4" y="179" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" fill="#A494BA">transformers</text>
+  </g>
+</svg>

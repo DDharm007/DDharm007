@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,8 +43,10 @@ function escAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
-function pictureTag(name, { width, alt }) {
-  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg" /><img src="profile/cards/${name}-light.svg" alt="${escAttr(alt)}" width="${width}" /></picture>`;
+function pictureTag(name, hashes, { width, alt }) {
+  const darkV = hashes.get(`${name}-dark`) || '1';
+  const lightV = hashes.get(`${name}-light`) || '1';
+  return `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg?v=${darkV}" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg?v=${lightV}" /><img src="profile/cards/${name}-light.svg?v=${lightV}" alt="${escAttr(alt)}" width="${width}" /></picture>`;
 }
 
 /**
@@ -86,14 +89,14 @@ function buildProjectBatches(config, data) {
   return batches;
 }
 
-function buildReadme(config, data, batches) {
+function buildReadme(config, data, batches, hashes) {
   const links = config.links.slice(0, 4);
   const repoTabUrl = `https://github.com/${config.username}?tab=repositories`;
 
   const projectSlot = (slotIdx) => {
     const slotItems = batches.map((b) => b[slotIdx]).filter(Boolean);
     const names = slotItems.map((p) => p.name).join(' / ');
-    return `<a href="${repoTabUrl}">${pictureTag(`project-${slotIdx + 1}`, {
+    return `<a href="${repoTabUrl}">${pictureTag(`project-${slotIdx + 1}`, hashes, {
       width: '49%',
       alt: `Projects: ${names}`,
     })}</a>`;
@@ -101,7 +104,7 @@ function buildReadme(config, data, batches) {
 
   const linkButton = (idx) => {
     const l = links[idx];
-    return `<a href="${l.url}">${pictureTag(`link-${idx + 1}`, {
+    return `<a href="${l.url}">${pictureTag(`link-${idx + 1}`, hashes, {
       width: '23%',
       alt: `${l.label}: ${l.handle}`,
     })}</a>`;
@@ -112,35 +115,35 @@ function buildReadme(config, data, batches) {
 
   return `<div align="center">
 
-<p>${pictureTag('header', {
+<p>${pictureTag('header', hashes, {
     width: '100%',
     alt: `${config.shortName} — ${config.role} (${config.location})`,
   })}</p>
 
-<p>${pictureTag('about', {
+<p>${pictureTag('about', hashes, {
     width: '100%',
     alt: config.bio || 'About me as git log commits',
   })}</p>
 
-<p>${pictureTag('stack', {
+<p>${pictureTag('stack', hashes, {
     width: '100%',
     alt: `Tech stack: ${config.stack.map((s) => s.name).join(', ')}`,
   })}</p>
 
-<p>${pictureTag('stats', {
+<p>${pictureTag('stats', hashes, {
     width: '49%',
     alt: `GitHub stats: ${data.commits} commits, ${data.pullRequests} PRs, ${data.issues} issues, ${data.stars} stars, ${data.repos} repos${statsAltSuffix}`,
-  })} ${pictureTag('languages', {
+  })} ${pictureTag('languages', hashes, {
     width: '49%',
     alt: `Top programming languages${statsAltSuffix}`,
   })}</p>
 
-<p>${pictureTag('streak', {
+<p>${pictureTag('streak', hashes, {
     width: '100%',
     alt: `Contribution graph and streak: ${data.totalContributions} contributions, longest streak ${data.longestStreak?.count ?? 0} days${statsAltSuffix}`,
   })}</p>
 
-<p>${pictureTag('projects-heading', {
+<p>${pictureTag('projects-heading', hashes, {
     width: '100%',
     alt: `All Projects (${totalRepos} repositories, top-level to low-level)`,
   })}</p>
@@ -151,7 +154,7 @@ function buildReadme(config, data, batches) {
 
 <p>${links.map((_, idx) => linkButton(idx)).join(' ')}</p>
 
-<p>${pictureTag('footer', {
+<p>${pictureTag('footer', hashes, {
     width: '100%',
     alt: 'git push origin main — Everything up-to-date',
   })}</p>
@@ -200,13 +203,17 @@ async function main() {
     }
   }
 
+  const hashes = new Map();
   await Promise.all(
-    outputs.map(([name, theme, svg]) =>
-      fs.writeFile(path.join(CARDS_DIR, `${name}-${theme}.svg`), svg, 'utf8')
-    )
+    outputs.map(([name, theme, svg]) => {
+      const key = `${name}-${theme}`;
+      const hash = crypto.createHash('sha1').update(svg).digest('hex').slice(0, 8);
+      hashes.set(key, hash);
+      return fs.writeFile(path.join(CARDS_DIR, `${key}.svg`), svg, 'utf8');
+    })
   );
 
-  const readme = buildReadme(config, data, batches);
+  const readme = buildReadme(config, data, batches, hashes);
   await fs.writeFile(README_PATH, readme, 'utf8');
 
   console.log(`Rendered ${outputs.length} SVG cards (${batches.length} project tiers) into profile/cards/ and updated README.md`);

@@ -987,7 +987,9 @@ export async function renderProjectCard(config, slotProjects, slotIndex, theme) 
       );
       const tags = (project.tags || []).slice(0, 3);
       const shortTier = (project.tier || '').split('·')[0].trim() || `TIER ${b + 1}`;
-      fontText += `${project.name}${descLines.join('')}${project.language}${tags.join('')}${shortTier}`;
+      const displayName =
+        project.name.length > 24 ? `${project.name.slice(0, 23)}…` : project.name;
+      fontText += `${displayName}${descLines.join('')}${project.language}${tags.join('')}${shortTier}`;
 
       let tagX = 204;
       const tagsXml = tags
@@ -1004,7 +1006,7 @@ export async function renderProjectCard(config, slotProjects, slotIndex, theme) 
 
       return `<g class="batch-${b}">
     <rect x="28" y="31" width="14" height="14" rx="3" fill="${palette.squares[4]}"/>
-    <text x="52" y="44" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700" fill="${palette.text}">${esc(project.name)}</text>
+    <text x="52" y="44" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700" fill="${palette.text}">${esc(displayName)}</text>
     <rect x="410" y="26" width="92" height="22" rx="5" fill="${palette.squares[0]}" stroke="${palette.border}"/>
     <text x="456" y="41" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" fill="${palette.squares[4]}">${esc(shortTier)}</text>
     ${descLines

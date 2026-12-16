@@ -42,11 +42,11 @@
   }
 }
   ]]></style>
-  <rect x="0.5" y="0.5" width="299" height="83" rx="16" fill="#F9F5FF" stroke="#E4D8F8"/>
+  <rect x="0.5" y="0.5" width="299" height="83" rx="16" fill="#F4F8FF" stroke="#D4E2FA"/>
   <g class="l-text">
-    <g transform="translate(24, 26) scale(1.3333)"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#4C1D95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10v7" fill="none" stroke="#4C1D95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 7v.01" fill="none" stroke="#4C1D95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 17v-7" fill="none" stroke="#4C1D95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 13a3 3 0 0 1 6 0v4" fill="none" stroke="#4C1D95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <text x="72" y="38" font-family="'JetBrains Mono', monospace" font-size="15.5" font-weight="700" fill="#160B24">LinkedIn</text>
-    <text x="72" y="59" font-family="'JetBrains Mono', monospace" font-size="12" fill="#6C5A82">dharm-patel</text>
+    <g transform="translate(24, 26) scale(1.3333)"><rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 10v7" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 7v.01" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 17v-7" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 13a3 3 0 0 1 6 0v4" fill="none" stroke="#1E3A8A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="72" y="38" font-family="'JetBrains Mono', monospace" font-size="15.5" font-weight="700" fill="#0A162E">LinkedIn</text>
+    <text x="72" y="59" font-family="'JetBrains Mono', monospace" font-size="12" fill="#54688A">dharm-patel</text>
   </g>
-  <rect class="l-sq" style="animation-delay:0.16s" x="264" y="26" width="10" height="10" rx="2" fill="#D8B4FE"/><rect class="l-sq" style="animation-delay:0.22s" x="250" y="26" width="10" height="10" rx="2" fill="#A855F7"/><rect class="l-sq" style="animation-delay:0.28s" x="264" y="40" width="10" height="10" rx="2" fill="#7E22CE"/><rect class="l-sq" style="animation-delay:0.34s" x="250" y="40" width="10" height="10" rx="2" fill="#4C1D95"/>
+  <rect class="l-sq" style="animation-delay:0.16s" x="264" y="26" width="10" height="10" rx="2" fill="#B8D4FE"/><rect class="l-sq" style="animation-delay:0.22s" x="250" y="26" width="10" height="10" rx="2" fill="#60A5FA"/><rect class="l-sq" style="animation-delay:0.28s" x="264" y="40" width="10" height="10" rx="2" fill="#2563EB"/><rect class="l-sq" style="animation-delay:0.34s" x="250" y="40" width="10" height="10" rx="2" fill="#1E3A8A"/>
 </svg>

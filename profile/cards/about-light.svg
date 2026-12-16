@@ -49,46 +49,46 @@
   }
 }
   ]]></style>
-  <rect x="0.5" y="0.5" width="1279" height="351" rx="16" fill="#F9F5FF" stroke="#E4D8F8"/>
-  <rect x="36" y="28" width="12" height="12" rx="3" fill="#4C1D95"/>
-  <text x="58" y="39" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#6C5A82">ABOUT // git log --graph --oneline</text>
-  <line x1="36" y1="54" x2="1244" y2="54" stroke="#E4D8F8"/>
+  <rect x="0.5" y="0.5" width="1279" height="351" rx="16" fill="#F4F8FF" stroke="#D4E2FA"/>
+  <rect x="36" y="28" width="12" height="12" rx="3" fill="#1E3A8A"/>
+  <text x="58" y="39" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#54688A">ABOUT // git log --graph --oneline</text>
+  <line x1="36" y1="54" x2="1244" y2="54" stroke="#D4E2FA"/>
   <g class="bio-row">
-    <rect x="44" y="68" width="1196" height="36" rx="8" fill="#EDE5F9" fill-opacity="0.55" stroke="#E4D8F8"/>
-    <rect x="56" y="81" width="10" height="10" rx="2" fill="#4C1D95"/>
-    <text x="76" y="91" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#160B24">Dharm Patel — Full-stack developer from Vadodara, India, and founder of Craftorā. Less talk. More shipping.</text>
+    <rect x="44" y="68" width="1196" height="36" rx="8" fill="#E4EEFC" fill-opacity="0.55" stroke="#D4E2FA"/>
+    <rect x="56" y="81" width="10" height="10" rx="2" fill="#1E3A8A"/>
+    <text x="76" y="91" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#0A162E">Dharm Patel — Full-stack developer from Vadodara, India, and founder of Craftorā. Less talk. More shipping.</text>
   </g>
-  <line class="branch-line" x1="56" y1="136" x2="56" y2="298" stroke="#A855F7" stroke-width="3" stroke-linecap="round"/>
+  <line class="branch-line" x1="56" y1="136" x2="56" y2="298" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
   <g class="commit-row" style="animation-delay:0.20s">
-    <rect x="46" y="126" width="20" height="20" rx="4" fill="none" stroke="#4C1D95" stroke-width="2"/>
-    <rect x="50" y="130" width="12" height="12" rx="3" fill="#4C1D95"/>
-    <text x="84" y="141" font-family="'JetBrains Mono', monospace" font-size="14.5" font-weight="700" fill="#4C1D95">d284951</text>
-    <text x="156" y="141" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#7E22CE">(HEAD -&gt; main)</text>
-    <text x="286" y="141" font-family="'JetBrains Mono', monospace" font-size="15" fill="#160B24">feat(craftora): building Studioo, AI agents, RAG pipelines &amp; automation</text>
-    <text x="1236" y="141" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#6C5A82">Today</text>
+    <rect x="46" y="126" width="20" height="20" rx="4" fill="none" stroke="#1E3A8A" stroke-width="2"/>
+    <rect x="50" y="130" width="12" height="12" rx="3" fill="#1E3A8A"/>
+    <text x="84" y="141" font-family="'JetBrains Mono', monospace" font-size="14.5" font-weight="700" fill="#1E3A8A">d284951</text>
+    <text x="156" y="141" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="700" fill="#2563EB">(HEAD -&gt; main)</text>
+    <text x="286" y="141" font-family="'JetBrains Mono', monospace" font-size="15" fill="#0A162E">feat(craftora): building Studioo, AI agents, RAG pipelines &amp; automation</text>
+    <text x="1236" y="141" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#54688A">Today</text>
   </g>
   <g class="commit-row" style="animation-delay:0.48s">
     
-    <rect x="50" y="184" width="12" height="12" rx="3" fill="#7E22CE"/>
-    <text x="84" y="195" font-family="'JetBrains Mono', monospace" font-size="14.5" font-weight="700" fill="#4C1D95">2254f3c</text>
+    <rect x="50" y="184" width="12" height="12" rx="3" fill="#2563EB"/>
+    <text x="84" y="195" font-family="'JetBrains Mono', monospace" font-size="14.5" font-weight="700" fill="#1E3A8A">2254f3c</text>
     
-    <text x="156" y="195" font-family="'JetBrains Mono', monospace" font-size="15" fill="#160B24">perf(core): deep in cybersecurity, machine learning &amp; DSA</text>
-    <text x="1236" y="195" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#6C5A82">This week</text>
+    <text x="156" y="195" font-family="'JetBrains Mono', monospace" font-size="15" fill="#0A162E">perf(core): deep in cybersecurity, machine learning &amp; DSA</text>
+    <text x="1236" y="195" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#54688A">This week</text>
   </g>
   <g class="commit-row" style="animation-delay:0.76s">
     
-    <rect x="50" y="238" width="12" height="12" rx="3" fill="#7E22CE"/>
-    <text x="84" y="249" font-family="'JetBrains Mono', monospace" font-size="14.5" font-weight="700" fill="#4C1D95">222d659</text>
+    <rect x="50" y="238" width="12" height="12" rx="3" fill="#2563EB"/>
+    <text x="84" y="249" font-family="'JetBrains Mono', monospace" font-size="14.5" font-weight="700" fill="#1E3A8A">222d659</text>
     
-    <text x="156" y="249" font-family="'JetBrains Mono', monospace" font-size="15" fill="#160B24">ship(repos): released BAZZ, Synthesis-1, Orbital-Sentinel &amp; Axis</text>
-    <text x="1236" y="249" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#6C5A82">Last month</text>
+    <text x="156" y="249" font-family="'JetBrains Mono', monospace" font-size="15" fill="#0A162E">ship(repos): released BAZZ, Synthesis-1, Orbital-Sentinel &amp; Axis</text>
+    <text x="1236" y="249" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#54688A">Last month</text>
   </g>
   <g class="commit-row" style="animation-delay:1.04s">
     
-    <rect x="50" y="292" width="12" height="12" rx="3" fill="#7E22CE"/>
-    <text x="84" y="303" font-family="'JetBrains Mono', monospace" font-size="14.5" font-weight="700" fill="#4C1D95">cb14598</text>
+    <rect x="50" y="292" width="12" height="12" rx="3" fill="#2563EB"/>
+    <text x="84" y="303" font-family="'JetBrains Mono', monospace" font-size="14.5" font-weight="700" fill="#1E3A8A">cb14598</text>
     
-    <text x="156" y="303" font-family="'JetBrains Mono', monospace" font-size="15" fill="#160B24">init(dharm): building products, breaking limits, automating the future</text>
-    <text x="1236" y="303" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#6C5A82">2024</text>
+    <text x="156" y="303" font-family="'JetBrains Mono', monospace" font-size="15" fill="#0A162E">init(dharm): building products, breaking limits, automating the future</text>
+    <text x="1236" y="303" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="13.5" fill="#54688A">2024</text>
   </g>
 </svg>

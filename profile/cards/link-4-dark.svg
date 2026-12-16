@@ -42,11 +42,11 @@
   }
 }
   ]]></style>
-  <rect x="0.5" y="0.5" width="299" height="83" rx="16" fill="#0D0A14" stroke="#2A1E3D"/>
+  <rect x="0.5" y="0.5" width="299" height="83" rx="16" fill="#070D19" stroke="#1B2B4B"/>
   <g class="l-text">
-    <g transform="translate(24, 26) scale(1.3333)"><rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="#C084FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m3 6 9 7 9-7" fill="none" stroke="#C084FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
-    <text x="72" y="38" font-family="'JetBrains Mono', monospace" font-size="15.5" font-weight="700" fill="#F9F5FF">Email</text>
-    <text x="72" y="59" font-family="'JetBrains Mono', monospace" font-size="12" fill="#A494BA">dharm.hitesh7a</text>
+    <g transform="translate(24, 26) scale(1.3333)"><rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="m3 6 9 7 9-7" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="72" y="38" font-family="'JetBrains Mono', monospace" font-size="15.5" font-weight="700" fill="#F0F6FF">Email</text>
+    <text x="72" y="59" font-family="'JetBrains Mono', monospace" font-size="12" fill="#8CA3C7">dharm.hitesh7a</text>
   </g>
-  <rect class="l-sq" style="animation-delay:0.24s" x="264" y="26" width="10" height="10" rx="2" fill="#3B1A6B"/><rect class="l-sq" style="animation-delay:0.30s" x="250" y="26" width="10" height="10" rx="2" fill="#6D28D9"/><rect class="l-sq" style="animation-delay:0.36s" x="264" y="40" width="10" height="10" rx="2" fill="#9333EA"/><rect class="l-sq" style="animation-delay:0.42s" x="250" y="40" width="10" height="10" rx="2" fill="#C084FC"/>
+  <rect class="l-sq" style="animation-delay:0.24s" x="264" y="26" width="10" height="10" rx="2" fill="#163366"/><rect class="l-sq" style="animation-delay:0.30s" x="250" y="26" width="10" height="10" rx="2" fill="#1D4ED8"/><rect class="l-sq" style="animation-delay:0.36s" x="264" y="40" width="10" height="10" rx="2" fill="#3B82F6"/><rect class="l-sq" style="animation-delay:0.42s" x="250" y="40" width="10" height="10" rx="2" fill="#60A5FA"/>
 </svg>

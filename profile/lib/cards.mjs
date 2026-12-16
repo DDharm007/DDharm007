@@ -2,23 +2,24 @@ import crypto from 'node:crypto';
 import { buildFontFaceCss } from './font.mjs';
 import { renderIconSvg } from './icons.mjs';
 import { buildNamePixelGrid } from './pixelFont.mjs';
+import { buildWavingHandFrames, buildTypingCodeScene } from './pixelScenes.mjs';
 
 const LANGUAGE_COLORS = [
-  '#4C1D95',
-  '#7C3AED',
-  '#A855F7',
-  '#EC4899',
-  '#C084FC',
-  '#8B5CF6',
+  '#1E3A8A',
+  '#2563EB',
+  '#0284C7',
+  '#4F46E5',
+  '#60A5FA',
+  '#38BDF8',
 ];
 
 const LANGUAGE_COLORS_DARK = [
-  '#C084FC',
-  '#9333EA',
-  '#F472B6',
-  '#6D28D9',
-  '#E9D5FF',
-  '#A855F7',
+  '#60A5FA',
+  '#3B82F6',
+  '#38BDF8',
+  '#818CF8',
+  '#DBEAFE',
+  '#93C5FD',
 ];
 
 function esc(str) {
@@ -110,6 +111,9 @@ function sampleBadge(x, y, palette, isSample) {
 
 /**
  * 1. Header Card (1280 x 420)
+ * Left 40x40 square grid loops like a pixel GIF:
+ *   0%-22%: Waving hand -> 22%-48%: Writing code (typing animation) -> 48%-97%: Face portrait
+ * Resting state (prefers-reduced-motion) displays the finished face portrait.
  */
 export async function renderHeaderCard(config, faceData, theme) {
   const W = 1280;
@@ -118,28 +122,88 @@ export async function renderHeaderCard(config, faceData, theme) {
   const faceGrid = theme === 'light' ? faceData.lightGrid : faceData.darkGrid;
   const { gridSize } = faceData;
 
-  // Left: 40x40 face mosaic
   const faceX = 48;
   const faceY = 50;
   const pitch = 8;
   const sqSize = 7.0;
+  const coord = (x, y) => [
+    (faceX + x * pitch).toFixed(1),
+    (faceY + y * pitch).toFixed(1),
+  ];
 
+  // Static subtle 40x40 empty grid backdrop
+  const backdropRects = [];
+  for (let y = 0; y < gridSize; y += 1) {
+    for (let x = 0; x < gridSize; x += 1) {
+      const [rx, ry] = coord(x, y);
+      backdropRects.push(
+        `<rect x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="1.5" fill="${palette.faceShades[0]}" opacity="0.35"/>`
+      );
+    }
+  }
+
+  // Scene 1: Waving hand (2 alternating tilted frames)
+  const { frameA, frameB } = buildWavingHandFrames();
+  const renderGridRects = (grid) => {
+    const rects = [];
+    for (let y = 0; y < gridSize; y += 1) {
+      for (let x = 0; x < gridSize; x += 1) {
+        const s = grid[y][x];
+        if (!s) continue;
+        const [rx, ry] = coord(x, y);
+        const shade = theme === 'light' ? 8 - s : s;
+        rects.push(
+          `<rect x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="1.5" fill="${palette.faceShades[shade]}"/>`
+        );
+      }
+    }
+    return rects.join('');
+  };
+
+  // Scene 2: Writing code with typing animation
+  const codeScene = buildTypingCodeScene();
+  const codeBaseRects = renderGridRects(codeScene.base);
+
+  const TYPING_BUCKETS = 16;
+  const typedRects = codeScene.typedSquares
+    .map((t) => {
+      const [rx, ry] = coord(t.x, t.y);
+      const shade = theme === 'light' ? 8 - t.shade : t.shade;
+      const bucket = Math.min(
+        TYPING_BUCKETS - 1,
+        Math.floor((t.step / Math.max(1, codeScene.totalSteps)) * TYPING_BUCKETS)
+      );
+      return `<rect class="t-b${bucket}" x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="1.5" fill="${palette.faceShades[shade]}"/>`;
+    })
+    .join('');
+
+  const [curX, curY] = coord(codeScene.cursor.x, codeScene.cursor.y);
+  const curShade = theme === 'light' ? 8 - codeScene.cursor.shade : codeScene.cursor.shade;
+  const cursorRect = `<rect class="code-cursor" x="${curX}" y="${curY}" width="${sqSize}" height="${sqSize}" rx="1.5" fill="${palette.faceShades[curShade]}"/>`;
+
+  const renderOverlayPoints = (pts) =>
+    pts
+      .map(([x, y, s]) => {
+        const [rx, ry] = coord(x, y);
+        const shade = theme === 'light' ? 8 - s : s;
+        return `<rect x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="1.5" fill="${palette.faceShades[shade]}"/>`;
+      })
+      .join('');
+
+  const handsARects = renderOverlayPoints(codeScene.typingHandsA);
+  const handsBRects = renderOverlayPoints(codeScene.typingHandsB);
+
+  // Scene 3: User's 40x40 face mosaic
   const faceRects = [];
   for (let y = 0; y < gridSize; y += 1) {
     for (let x = 0; x < gridSize; x += 1) {
       const shade = faceGrid[y][x];
-      const rx = (faceX + x * pitch).toFixed(1);
-      const ry = (faceY + y * pitch).toFixed(1);
-      if (shade === 0) {
-        faceRects.push(
-          `<rect x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="1.5" fill="${palette.faceShades[0]}" opacity="0.38"/>`
-        );
-      } else {
-        const delay = ((x + y) * 0.015).toFixed(3);
-        faceRects.push(
-          `<rect class="face-sq" style="animation-delay:${delay}s" x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="1.5" fill="${palette.faceShades[shade]}"/>`
-        );
-      }
+      if (shade === 0) continue;
+      const [rx, ry] = coord(x, y);
+      const delay = ((x + y) * 0.011).toFixed(3);
+      faceRects.push(
+        `<rect class="face-sq" style="animation-delay:${delay}s" x="${rx}" y="${ry}" width="${sqSize}" height="${sqSize}" rx="1.5" fill="${palette.faceShades[shade]}"/>`
+      );
     }
   }
 
@@ -187,87 +251,143 @@ export async function renderHeaderCard(config, faceData, theme) {
   const locY = roleStartY + roleLines.length * 26 + 14;
   const locText = `${config.location}  ·  @${config.username}`;
 
+  const typingBucketCss = Array.from({ length: TYPING_BUCKETS }, (_, k) => {
+    const start = (23.0 + k * 1.1).toFixed(2);
+    const on = (23.4 + k * 1.1).toFixed(2);
+    return `.t-b${k} { opacity: 0; animation: typeB${k} 13s linear infinite both; }
+@keyframes typeB${k} {
+  0%, ${start}% { opacity: 0; }
+  ${on}%, 46.2% { opacity: 1; }
+  47.5%, 100% { opacity: 0; }
+}`;
+  }).join('\n');
+
   const css = `
+.wave-a { opacity: 0; animation: waveA 13s steps(1, end) infinite; }
+.wave-b { opacity: 0; animation: waveB 13s steps(1, end) infinite; }
+.code-base { opacity: 0; animation: codeWin 13s ease-in-out infinite; }
+.hands-a { opacity: 0; animation: handsA 13s steps(1, end) infinite; }
+.hands-b { opacity: 0; animation: handsB 13s steps(1, end) infinite; }
+.code-cursor { opacity: 0; animation: cursorBlink 13s steps(1, end) infinite; }
+${typingBucketCss}
+
 .face-sq {
   opacity: 1;
   transform: scale(1);
   transform-box: fill-box;
   transform-origin: center;
-  animation: sqPop 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
+  animation: facePop 13s cubic-bezier(0.22, 1, 0.36, 1) infinite both;
 }
 .bg-sq {
   opacity: 0.35;
   transform-box: fill-box;
   transform-origin: center;
 }
-.bg-l0 { animation: bgL0 12s ease-in-out infinite both; }
-.bg-l1 { animation: bgL1 12s ease-in-out infinite both; }
-.bg-l2 { animation: bgL2 12s ease-in-out infinite both; }
-.bg-l3 { animation: bgL3 12s ease-in-out infinite both; }
+.bg-l0 { animation: bgL0 13s ease-in-out infinite both; }
+.bg-l1 { animation: bgL1 13s ease-in-out infinite both; }
+.bg-l2 { animation: bgL2 13s ease-in-out infinite both; }
+.bg-l3 { animation: bgL3 13s ease-in-out infinite both; }
 
 .name-sq {
   opacity: 1;
   transform: scale(1);
   transform-box: fill-box;
   transform-origin: center;
-  animation: nameSweep 12s ease-in-out infinite both;
+  animation: nameSweep 13s ease-in-out infinite both;
 }
 .meta-fade {
   opacity: 1;
-  animation: metaPop 12s ease-out infinite both;
-  animation-delay: 0.85s;
+  animation: metaPop 13s ease-out infinite both;
+  animation-delay: 0.7s;
 }
 
-@keyframes sqPop {
-  0% { opacity: 0; transform: scale(0.25); }
-  7% { opacity: 1; transform: scale(1.06); }
-  10% { opacity: 1; transform: scale(1); }
-  80% { opacity: 1; transform: scale(1); }
-  86% { opacity: 0; transform: scale(0.25); }
-  100% { opacity: 0; transform: scale(0.25); }
+@keyframes waveA {
+  0%, 7%, 14% { opacity: 1; }
+  3.5%, 10.5%, 17.5%, 21.5%, 100% { opacity: 0; }
+}
+@keyframes waveB {
+  0% { opacity: 0; }
+  3.5%, 10.5%, 17.5% { opacity: 1; }
+  7%, 14%, 21.5%, 100% { opacity: 0; }
+}
+@keyframes codeWin {
+  0%, 21.5% { opacity: 0; }
+  23%, 46.5% { opacity: 1; }
+  48%, 100% { opacity: 0; }
+}
+@keyframes handsA {
+  0%, 22.5% { opacity: 0; }
+  23%, 27.5%, 32%, 36.5%, 41% { opacity: 1; }
+  25.2%, 29.8%, 34.2%, 38.8%, 45.5%, 100% { opacity: 0; }
+}
+@keyframes handsB {
+  0%, 25.2% { opacity: 0; }
+  25.2%, 29.8%, 34.2%, 38.8% { opacity: 1; }
+  27.5%, 32%, 36.5%, 41%, 100% { opacity: 0; }
+}
+@keyframes cursorBlink {
+  0%, 40.5% { opacity: 0; }
+  41%, 43%, 45% { opacity: 1; }
+  42%, 44%, 46.5%, 100% { opacity: 0; }
+}
+@keyframes facePop {
+  0%, 48% { opacity: 0; transform: scale(0.25); }
+  52% { opacity: 1; transform: scale(1.06); }
+  55%, 94% { opacity: 1; transform: scale(1); }
+  97.5%, 100% { opacity: 0; transform: scale(0.25); }
 }
 @keyframes bgL0 {
   0%, 10% { fill: ${palette.squares[0]}; opacity: 0.55; }
-  18%, 80% { fill: ${palette.squares[0]}; opacity: 0.32; }
-  86%, 96% { opacity: 0.12; }
-  100% { fill: ${palette.squares[0]}; opacity: 0.55; }
+  18%, 92% { fill: ${palette.squares[0]}; opacity: 0.32; }
+  96%, 100% { opacity: 0.12; }
 }
 @keyframes bgL1 {
   0%, 9% { fill: ${palette.squares[1]}; opacity: 0.85; }
-  18%, 80% { fill: ${palette.squares[0]}; opacity: 0.32; }
-  86%, 96% { opacity: 0.12; }
-  100% { fill: ${palette.squares[1]}; opacity: 0.85; }
+  18%, 92% { fill: ${palette.squares[0]}; opacity: 0.32; }
+  96%, 100% { opacity: 0.12; }
 }
 @keyframes bgL2 {
   0%, 9% { fill: ${palette.squares[2]}; opacity: 0.9; }
-  18%, 80% { fill: ${palette.squares[0]}; opacity: 0.32; }
-  86%, 96% { opacity: 0.12; }
-  100% { fill: ${palette.squares[2]}; opacity: 0.9; }
+  18%, 92% { fill: ${palette.squares[0]}; opacity: 0.32; }
+  96%, 100% { opacity: 0.12; }
 }
 @keyframes bgL3 {
   0%, 9% { fill: ${palette.squares[3]}; opacity: 0.95; }
-  18%, 80% { fill: ${palette.squares[0]}; opacity: 0.32; }
-  86%, 96% { opacity: 0.12; }
-  100% { fill: ${palette.squares[3]}; opacity: 0.95; }
+  18%, 92% { fill: ${palette.squares[0]}; opacity: 0.32; }
+  96%, 100% { opacity: 0.12; }
 }
 @keyframes nameSweep {
   0% { fill: ${palette.squares[1]}; opacity: 0.35; transform: scale(0.7); }
   8% { fill: ${palette.squares[4]}; opacity: 1; transform: scale(1.08); }
-  12% { fill: ${palette.squares[4]}; opacity: 1; transform: scale(1); }
-  22% { fill: ${palette.squares[4]}; opacity: 1; }
-  26% { fill: ${theme === 'dark' ? '#FFFFFF' : '#E9D5FF'}; opacity: 1; transform: scale(1.06); }
-  31% { fill: ${palette.squares[4]}; opacity: 1; transform: scale(1); }
-  80% { fill: ${palette.squares[4]}; opacity: 1; transform: scale(1); }
-  86% { opacity: 0; transform: scale(0.3); }
-  100% { opacity: 0; transform: scale(0.3); }
+  12%, 22% { fill: ${palette.squares[4]}; opacity: 1; transform: scale(1); }
+  26% { fill: ${theme === 'dark' ? '#FFFFFF' : '#DBEAFE'}; opacity: 1; transform: scale(1.06); }
+  31%, 92% { fill: ${palette.squares[4]}; opacity: 1; transform: scale(1); }
+  97%, 100% { opacity: 0; transform: scale(0.3); }
 }
 @keyframes metaPop {
   0% { opacity: 0; transform: translateY(6px); }
-  8%, 80% { opacity: 1; transform: translateY(0); }
-  86%, 100% { opacity: 0; transform: translateY(6px); }
+  8%, 92% { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wave-a, .wave-b, .code-base, .hands-a, .hands-b, .code-cursor,
+  ${Array.from({ length: TYPING_BUCKETS }, (_, k) => `.t-b${k}`).join(', ')} {
+    opacity: 0 !important;
+  }
+  .face-sq {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
 }`;
 
   const body = `  ${cardBaseRect(W, H, palette)}
+  <g>${backdropRects.join('')}</g>
+  <g class="wave-a">${renderGridRects(frameA)}</g>
+  <g class="wave-b">${renderGridRects(frameB)}</g>
+  <g class="code-base">${codeBaseRects}</g>
+  <g>${typedRects}${cursorRect}</g>
+  <g class="hands-a">${handsARects}</g>
+  <g class="hands-b">${handsBRects}</g>
   <g>${faceRects.join('')}</g>
   <g>${nameSquares.join('')}</g>
   ${roleEls}

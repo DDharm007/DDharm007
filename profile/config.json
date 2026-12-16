@@ -1,7 +1,7 @@
 {
   "username": "DDharm007",
   "shortName": "DHARM",
-  "role": "Full-stack developer building AI agents, RAG pipelines & cinematic web products",
+  "role": "Full-stack dev working on ML, cybersecurity, DSA, websites, apps & agent skills",
   "location": "Vadodara, India",
   "avatar": "profile/avatar.jpg",
   "bio": "Dharm Patel — Full-stack developer from Vadodara, India, and founder of Craftorā. Less talk. More shipping.",
@@ -172,6 +172,12 @@
     }
   ],
   "links": [
+    {
+      "label": "Portfolio",
+      "handle": "dharmpatel-dev",
+      "url": "https://dharmpatel-dev.vercel.app",
+      "slug": "globe"
+    },
     {
       "label": "Instagram",
       "handle": "@dharmpatell_",

@@ -19,7 +19,8 @@ function renderThemeColumn(config, theme) {
     `<img src="/profile/cards/${name}-${theme}.svg" alt="${alt}" style="width:${width};vertical-align:top;display:inline-block;" />`;
 
   const projects = config.projects.slice(0, 4);
-  const links = config.links.slice(0, 4);
+  const links = config.links;
+  const linkPct = links.length <= 4 ? '23.5%' : `${(94 / links.length).toFixed(1)}%`;
 
   return `
   <section class="pane" style="background:${bg};border:1px solid ${border};color:${text};">
@@ -49,7 +50,7 @@ function renderThemeColumn(config, theme) {
         ${links
           .map(
             (l, i) =>
-              `<a href="${l.url}" target="_blank" rel="noreferrer" style="width:23.5%">${card(`link-${i + 1}`, '100%', l.label)}</a>`
+              `<a href="${l.url}" target="_blank" rel="noreferrer" style="width:${linkPct}">${card(`link-${i + 1}`, '100%', l.label)}</a>`
           )
           .join('')}
       </div>

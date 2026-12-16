@@ -1,6 +1,15 @@
 import * as simpleIcons from 'simple-icons';
 
 const FALLBACK_LINE_ICONS = {
+  globe: {
+    title: 'Portfolio',
+    elements: [
+      { tag: 'circle', attrs: 'cx="12" cy="12" r="9.5"' },
+      { tag: 'path', attrs: 'd="M2.5 12h19"' },
+      { tag: 'path', attrs: 'd="M12 2.5a14 14 0 0 1 0 19"' },
+      { tag: 'path', attrs: 'd="M12 2.5a14 14 0 0 0 0 19"' },
+    ],
+  },
   linkedin: {
     title: 'LinkedIn',
     elements: [

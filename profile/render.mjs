@@ -90,7 +90,8 @@ function buildProjectBatches(config, data) {
 }
 
 function buildReadme(config, data, batches, hashes) {
-  const links = config.links.slice(0, 4);
+  const links = config.links;
+  const linkWidth = links.length <= 4 ? '23%' : `${Math.floor(95 / links.length)}%`;
   const repoTabUrl = `https://github.com/${config.username}?tab=repositories`;
 
   const projectSlot = (slotIdx) => {
@@ -105,7 +106,7 @@ function buildReadme(config, data, batches, hashes) {
   const linkButton = (idx) => {
     const l = links[idx];
     return `<a href="${l.url}">${pictureTag(`link-${idx + 1}`, hashes, {
-      width: '23%',
+      width: linkWidth,
       alt: `${l.label}: ${l.handle}`,
     })}</a>`;
   };
@@ -194,7 +195,7 @@ async function main() {
       ]);
     }
 
-    for (let i = 0; i < Math.min(4, config.links.length); i += 1) {
+    for (let i = 0; i < config.links.length; i += 1) {
       outputs.push([
         `link-${i + 1}`,
         theme,
